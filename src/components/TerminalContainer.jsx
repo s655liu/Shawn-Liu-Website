@@ -1,7 +1,34 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-
 import { useLanguage } from '../context/LanguageContext';
+
+const FOLDER_MAP = {
+  // English
+  about: 'about',
+  'about/': 'about',
+  projects: 'projects',
+  'projects/': 'projects',
+  experience: 'experience',
+  'experience/': 'experience',
+  experiences: 'experience',
+  'experiences/': 'experience',
+  education: 'education',
+  'education/': 'education',
+  resume: 'resume',
+  'resume/': 'resume',
+
+  // Chinese
+  关于我: 'about',
+  '关于我/': 'about',
+  项目: 'projects',
+  '项目/': 'projects',
+  工作经历: 'experience',
+  '工作经历/': 'experience',
+  教育背景: 'education',
+  '教育背景/': 'education',
+  简历: 'resume',
+  '简历/': 'resume',
+};
 
 const TerminalContainer = ({ children, onNavigate }) => {
   const { lang, t } = useLanguage();
@@ -9,137 +36,126 @@ const TerminalContainer = ({ children, onNavigate }) => {
   const [currentDir, setCurrentDir] = useState('~');
   const inputRef = useRef(null);
 
-  // Mappings from user inputs to HTML element IDs for scrolling
-  const folders = {
-    // English
-    'about': 'about',
-    'about/': 'about',
-    'projects': 'projects',
-    'projects/': 'projects',
-    'experience': 'experience',
-    'experience/': 'experience',
-    'experiences': 'experience',
-    'experiences/': 'experience',
-    'education': 'education',
-    'education/': 'education',
-    'resume': 'resume',
-    'resume/': 'resume',
-    
-    // Chinese
-    '关于我': 'about',
-    '关于我/': 'about',
-    '项目': 'projects',
-    '项目/': 'projects',
-    '工作经历': 'experience',
-    '工作经历/': 'experience',
-    '教育背景': 'education',
-    '教育背景/': 'education',
-    '简历': 'resume',
-    '简历/': 'resume'
-  };
-
   const [history, setHistory] = useState([
-    {
-      type: 'input',
-      cmd: 'ls -hawn',
-      dir: '~'
-    },
-    {
-      type: 'output',
-      content: (
-        <div className="mt-4 grid grid-cols-2 md:grid-cols-5 gap-4 text-primary/60 text-xs mb-4">
-          <span>drwxr-xr-x  {t('term-about')}</span>
-          <span>drwxr-xr-x  {t('term-proj')}</span>
-          <span>drwxr-xr-x  {t('term-exp')}</span>
-          <span>drwxr-xr-x  {t('term-edu')}</span>
-          <span>drwxr-xr-x  {t('term-resume')}</span>
-        </div>
-      )
-    }
+    { type: 'input', cmd: 'ls -hawn', dir: '~' },
+    { type: 'ls' },
   ]);
+
+  const renderDirectoryList = () => (
+    <div className="mt-4 grid grid-cols-2 md:grid-cols-5 gap-4 text-primary/60 text-xs mb-4">
+      <span>drwxr-xr-x  {t('term-about')}</span>
+      <span>drwxr-xr-x  {t('term-proj')}</span>
+      <span>drwxr-xr-x  {t('term-exp')}</span>
+      <span>drwxr-xr-x  {t('term-edu')}</span>
+      <span>drwxr-xr-x  {t('term-resume')}</span>
+    </div>
+  );
 
   const executeCommand = (cmdStr) => {
     const trimmed = cmdStr.trim();
     if (!trimmed) {
-      setHistory(prev => [...prev, { type: 'input', cmd: '', dir: currentDir }]);
+      setHistory((prev) => [...prev, { type: 'input', cmd: '', dir: currentDir }]);
       return;
     }
 
-    const parts = trimmed.split(/\s+/);
-    const cmd = parts[0].toLowerCase();
-    const arg = parts.slice(1).join(' ');
-
-    let output = null;
-    let nextDir = currentDir;
+    const [rawCmd, ...rest] = trimmed.split(/\s+/);
+    const cmd = rawCmd.toLowerCase();
+    const arg = rest.join(' ');
 
     if (cmd === 'clear') {
       setHistory([]);
       setCommand('');
       return;
-    } else if (cmd === 'ls') {
-      output = (
-        <div className="mt-4 grid grid-cols-2 md:grid-cols-5 gap-4 text-primary/60 text-xs mb-4">
-          <span>drwxr-xr-x  {t('term-about')}</span>
-          <span>drwxr-xr-x  {t('term-proj')}</span>
-          <span>drwxr-xr-x  {t('term-exp')}</span>
-          <span>drwxr-xr-x  {t('term-edu')}</span>
-          <span>drwxr-xr-x  {t('term-resume')}</span>
-        </div>
-      );
+    }
+
+    let outputEntry = null;
+    let nextDir = currentDir;
+
+    if (cmd === 'ls') {
+      outputEntry = { type: 'ls' };
     } else if (cmd === 'cd') {
       const folderArg = arg.trim();
       if (!folderArg || folderArg === '~') {
         nextDir = '~';
-        output = <div className="text-slate-400 text-xs mt-1 mb-2 font-mono">{lang === 'en' ? "Moved to home directory." : "已回到主目录。"}</div>;
-        const hero = document.getElementById('hero') || document.querySelector('main');
-        if (hero) hero.scrollIntoView({ behavior: 'smooth' });
+        outputEntry = {
+          type: 'output',
+          content: (
+            <div className="text-slate-400 text-xs mt-1 mb-2 font-mono">
+              {lang === 'en' ? 'Moved to home directory.' : '已回到主目录。'}
+            </div>
+          ),
+        };
+        if (onNavigate) onNavigate('#hero');
       } else {
-        const target = folders[folderArg] || folders[folderArg.toLowerCase()];
+        const target = FOLDER_MAP[folderArg] || FOLDER_MAP[folderArg.toLowerCase()];
         if ((target === 'projects' || target === 'resume') && onNavigate) {
           nextDir = `~/${target}`;
-          output = <div className="text-primary text-xs mt-1 mb-2 font-mono">{lang === 'en' ? `cd: opening ${folderArg} page` : `cd: 正在打开 ${folderArg} 页面`}</div>;
+          outputEntry = {
+            type: 'output',
+            content: (
+              <div className="text-primary text-xs mt-1 mb-2 font-mono">
+                {lang === 'en' ? `cd: opening ${folderArg} page` : `cd: 正在打开 ${folderArg} 页面`}
+              </div>
+            ),
+          };
           onNavigate(target);
         } else if (target) {
           nextDir = `~/${target}`;
-          output = <div className="text-primary text-xs mt-1 mb-2 font-mono">{lang === 'en' ? `cd: successfully navigated to ${folderArg}` : `cd: 成功跳转至 ${folderArg}`}</div>;
-          const element = document.getElementById(target);
-          if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
+          outputEntry = {
+            type: 'output',
+            content: (
+              <div className="text-primary text-xs mt-1 mb-2 font-mono">
+                {lang === 'en' ? `cd: successfully navigated to ${folderArg}` : `cd: 成功跳转至 ${folderArg}`}
+              </div>
+            ),
+          };
+          if (onNavigate) {
+            onNavigate(`#${target}`);
+          } else {
+            const element = document.getElementById(target);
+            if (element) element.scrollIntoView({ behavior: 'smooth' });
           }
         } else {
-          output = (
-            <div className="text-red-500 font-mono text-xs mt-1 mb-2">
-              {lang === 'en' 
-                ? `cd: folder not found: ${folderArg}` 
-                : `cd: 未找到文件夹: ${folderArg}`}
-            </div>
-          );
+          outputEntry = {
+            type: 'output',
+            content: (
+              <div className="text-red-500 font-mono text-xs mt-1 mb-2">
+                {lang === 'en' ? `cd: folder not found: ${folderArg}` : `cd: 未找到文件夹: ${folderArg}`}
+              </div>
+            ),
+          };
         }
       }
     } else if (cmd === 'help') {
-      output = (
-        <div className="text-slate-400 text-xs mt-1 mb-2 space-y-1 font-mono">
-          <p>Available commands:</p>
-          <p>  ls             - list folders</p>
-          <p>  cd [folder]    - navigate to a folder (e.g. cd projects)</p>
-          <p>  clear          - clear terminal screen</p>
-          <p>  help           - show this help menu</p>
-        </div>
-      );
+      outputEntry = {
+        type: 'output',
+        content: (
+          <div className="text-slate-400 text-xs mt-1 mb-2 space-y-1 font-mono">
+            <p>Available commands:</p>
+            <p>  ls             - list folders</p>
+            <p>  cd [folder]    - navigate to a folder (e.g. cd projects)</p>
+            <p>  clear          - clear terminal screen</p>
+            <p>  help           - show this help menu</p>
+          </div>
+        ),
+      };
     } else {
-      output = (
-        <div className="text-red-500 font-mono text-xs mt-1 mb-2">
-          zsh: command not found: {cmd}
-        </div>
-      );
+      outputEntry = {
+        type: 'output',
+        content: (
+          <div className="text-red-500 font-mono text-xs mt-1 mb-2">
+            zsh: command not found: {cmd}
+          </div>
+        ),
+      };
     }
 
-    setHistory(prev => [
+    setHistory((prev) => [
       ...prev,
       { type: 'input', cmd: cmdStr, dir: currentDir },
-      ...(output ? [{ type: 'output', content: output }] : [])
+      ...(outputEntry ? [outputEntry] : []),
     ]);
-    
+
     setCurrentDir(nextDir);
     setCommand('');
   };
@@ -151,9 +167,7 @@ const TerminalContainer = ({ children, onNavigate }) => {
   };
 
   const focusInput = () => {
-    if (inputRef.current) {
-      inputRef.current.focus();
-    }
+    inputRef.current?.focus();
   };
 
   return (
@@ -189,9 +203,11 @@ const TerminalContainer = ({ children, onNavigate }) => {
                   <span className="text-white whitespace-pre-wrap">{item.cmd}</span>
                 </div>
               );
-            } else {
-              return <div key={index}>{item.content}</div>;
             }
+            if (item.type === 'ls') {
+              return <div key={index}>{renderDirectoryList()}</div>;
+            }
+            return <div key={index}>{item.content}</div>;
           })}
 
           {/* Active Input Line */}
@@ -200,7 +216,7 @@ const TerminalContainer = ({ children, onNavigate }) => {
             <span className="text-slate-400 shrink-0">:</span>
             <span className="text-blue-400 shrink-0">{currentDir}</span>
             <span className="text-slate-200 shrink-0">$</span>
-            
+
             <div className="relative flex items-center flex-1 min-w-[50px]">
               <input
                 ref={inputRef}
@@ -212,10 +228,9 @@ const TerminalContainer = ({ children, onNavigate }) => {
                 autoComplete="off"
                 autoCapitalize="off"
                 spellCheck="false"
-
               />
               <span className="text-white whitespace-pre-wrap break-all min-h-[1.25rem]">{command}</span>
-              <motion.span 
+              <motion.span
                 animate={{ opacity: [1, 0] }}
                 transition={{ duration: 0.8, repeat: Infinity }}
                 className="w-2 h-4 md:w-2 md:h-5 bg-primary ml-0.5 shrink-0 inline-block align-middle"

@@ -32,14 +32,12 @@ const translations = {
         "edu-gt-school": "Georgia Institute of Technology",
         "edu-gt-degree": "Master of Science in Computer Science",
         "edu-gt-courses": "Main Courses: Artificial Intelligence",
-        "contact-title": "Contact Me",
         "contact-email": "Email",
         "contact-phone": "Phone",
         "contact-socials": "Socials & Networks",
         "contact-wechat": "WeChat",
         "contact-instagram": "Instagram",
         "footer-btn": "Say Hello",
-        "footer-copy": "Built with Passion & Caffeine.",
         "role-fullstack": "Full Stack Web Developer",
         "role-intern": "Software Developer Intern",
         "role-se-intern": "Software Engineering Intern",
@@ -49,14 +47,8 @@ const translations = {
         "term-proj": "projects/",
         "term-exp": "experiences/",
         "term-edu": "education/",
-        "resume-title": "Resume",
-        "resume-subtitle": "Access my technical profile in PDF format.",
-        "resume-view-pdf": "View Fullscreen",
-        "resume-download-pdf": "Download PDF",
-        "resume-interactive-preview": "Interactive Preview",
-        "resume-tagline": "Specialized in Full-Stack Engineering, AI Systems, and Distributed Computing.",
-        "resume-lang-toggle": "Switch Language Version",
-        "term-resume": "resume/"
+        "term-resume": "resume/",
+        "resume-title": "Resume"
     },
     cn: {
         "nav-home": "首页", "nav-about": "关于", "nav-projects": "项目", "nav-exp": "工作经历", "nav-contact": "联系", "nav-resume": "简历", "nav-edu": "教育背景", "nav-more": "更多", "nav-zhihu": "知乎文章合集",
@@ -89,14 +81,12 @@ const translations = {
         "edu-gt-school": "佐治亚理工学院 (Georgia Tech)",
         "edu-gt-degree": "计算机科学硕士",
         "edu-gt-courses": "主修课程：人工智能",
-        "contact-title": "联系我",
         "contact-email": "电子邮箱",
         "contact-phone": "电话号码",
         "contact-socials": "社交账号与网络",
         "contact-wechat": "微信",
         "contact-instagram": "Instagram",
         "footer-btn": "打个招呼",
-        "footer-copy": "用热爱与咖啡构建。",
         "role-fullstack": "全栈 Web 开发工程师",
         "role-intern": "软件开发实习生",
         "role-se-intern": "软件工程实习生",
@@ -106,14 +96,8 @@ const translations = {
         "term-proj": "项目/",
         "term-exp": "工作经历/",
         "term-edu": "教育背景/",
-        "resume-title": "个人简历",
-        "resume-subtitle": "在线获取我的中英文专业 PDF 简历。",
-        "resume-view-pdf": "全屏在线浏览",
-        "resume-download-pdf": "下载 PDF",
-        "resume-interactive-preview": "简历详情预览",
-        "resume-tagline": "专注全栈开发、人工智能系统与分布式计算系统。",
-        "resume-lang-toggle": "切换简历语言版本",
-        "term-resume": "简历/"
+        "term-resume": "简历/",
+        "resume-title": "个人简历"
     }
 };
 

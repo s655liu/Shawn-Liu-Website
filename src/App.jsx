@@ -14,16 +14,25 @@ import TerminalContainer from './components/TerminalContainer'
 import Resume from './components/Resume'
 import ZhihuPosts from './components/ZhihuPosts'
 
+const STANDALONE_PAGES = {
+  projects: '#/projects',
+  resume: '#/resume',
+  zhihu: '#/zhihu',
+}
+
 const getPageFromHash = () => {
-  if (window.location.hash === '#/projects') return 'projects'
-  if (window.location.hash === '#/resume') return 'resume'
-  if (window.location.hash === '#/zhihu') return 'zhihu'
-  return 'home'
+  const match = Object.entries(STANDALONE_PAGES).find(([, hash]) => window.location.hash === hash)
+  return match ? match[0] : 'home'
+}
+
+const resolveStandalonePage = (target) => {
+  if (!target) return null
+  const normalized = target.replace(/^#\/?/, '')
+  return STANDALONE_PAGES[normalized] ? normalized : null
 }
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(getPageFromHash)
-  const [scrollDebug, setScrollDebug] = useState({ y: 0, pct: 0 })
   const lenisRef = useRef(null)
   const pendingScrollRef = useRef(null)
 
@@ -74,21 +83,6 @@ export default function App() {
     })
     lenisRef.current = lenis
 
-    const updateScrollDebug = () => {
-      if (!import.meta.env.DEV) return
-      const y = Math.round(window.scrollY)
-      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0)
-      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (y / maxScroll) * 100)) : 0
-      setScrollDebug({ y, pct: Number(pct.toFixed(1)) })
-    }
-
-    if (import.meta.env.DEV) {
-      updateScrollDebug()
-      lenis.on('scroll', updateScrollDebug)
-      window.addEventListener('scroll', updateScrollDebug, { passive: true })
-      window.addEventListener('resize', updateScrollDebug)
-    }
-
     let rafId
     function raf(time) {
       lenis.raf(time)
@@ -98,16 +92,11 @@ export default function App() {
     rafId = requestAnimationFrame(raf)
     return () => {
       cancelAnimationFrame(rafId)
-      if (import.meta.env.DEV) {
-        window.removeEventListener('scroll', updateScrollDebug)
-        window.removeEventListener('resize', updateScrollDebug)
-      }
       lenisRef.current = null
       lenis.destroy()
     }
   }, [])
 
-  // Recalculate Lenis scroll dimensions whenever switching pages and execute any pending section scroll
   useEffect(() => {
     const rafId = requestAnimationFrame(() => {
       const lenis = lenisRef.current
@@ -132,37 +121,19 @@ export default function App() {
   }, [currentPage, scrollToHomeTarget])
 
   const navigateTo = useCallback((target) => {
-    if (target === 'projects' || target === '#/projects' || target === '#projects') {
+    const standalonePage = resolveStandalonePage(target)
+    if (standalonePage) {
       pendingScrollRef.current = null
-      if (window.location.hash !== '#/projects') {
-        window.location.hash = '#/projects'
+      const hash = STANDALONE_PAGES[standalonePage]
+      if (window.location.hash !== hash) {
+        window.location.hash = hash
       }
-      setCurrentPage('projects')
-      return
-    }
-
-    if (target === 'resume' || target === '#/resume' || target === '#resume') {
-      pendingScrollRef.current = null
-      if (window.location.hash !== '#/resume') {
-        window.location.hash = '#/resume'
-      }
-      setCurrentPage('resume')
-      return
-    }
-
-    if (target === 'zhihu' || target === '#/zhihu' || target === '#zhihu') {
-      pendingScrollRef.current = null
-      if (window.location.hash !== '#/zhihu') {
-        window.location.hash = '#/zhihu'
-      }
-      setCurrentPage('zhihu')
+      setCurrentPage(standalonePage)
       return
     }
 
     const sectionHref = target?.startsWith('#') ? target : '#hero'
-    const wasOnOtherPage = currentPage !== 'home'
-
-    if (wasOnOtherPage) {
+    if (currentPage !== 'home') {
       pendingScrollRef.current = sectionHref
       window.history.pushState(null, '', sectionHref === '#hero' ? window.location.pathname : sectionHref)
       setCurrentPage('home')
@@ -174,15 +145,14 @@ export default function App() {
   return (
     <LanguageProvider>
       <div className="bg-[#0a0a0c] text-white min-h-screen selection:bg-primary/30 selection:text-primary relative overflow-x-hidden">
-        
         {/* Cinematic Texture Overlay */}
         <div className="fixed inset-0 z-50 pointer-events-none opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] brightness-100 contrast-150"></div>
-        
+
         {/* Interactive Components */}
         <CustomCursor />
         <BackgroundCanvas />
         <Navbar currentPage={currentPage} onNavigate={navigateTo} />
-        
+
         <main className="relative z-10 font-inter">
           {currentPage === 'projects' ? (
             <Projects onBack={() => navigateTo('#hero')} />
@@ -193,24 +163,17 @@ export default function App() {
           ) : (
             <>
               <Hero onNavigate={navigateTo} />
-              
+
               <TerminalContainer onNavigate={navigateTo}>
                 <About />
                 <Experience />
                 <Education />
               </TerminalContainer>
-              
+
               <Contact />
             </>
           )}
         </main>
-
-        {/* Dev-only Scroll Debug Readout */}
-        {import.meta.env.DEV && (
-          <div className="fixed bottom-4 left-4 z-[80] pointer-events-none bg-black/80 border border-primary/40 px-3 py-1.5 rounded font-mono text-xs text-primary backdrop-blur-md">
-            SCROLL: {scrollDebug.y}px ({scrollDebug.pct}%)
-          </div>
-        )}
       </div>
     </LanguageProvider>
   )
