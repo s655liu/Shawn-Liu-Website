@@ -70,10 +70,6 @@ export default function Contact() {
         viewport={{ once: true }}
         className="max-w-4xl mx-auto"
       >
-        <p className="text-xl md:text-2xl text-slate-400 mb-12 leading-relaxed font-light">
-          {t('footer-desc') || "I'm always looking for new opportunities and collaborations. Whether you have a question or just want to say hi, I'll try my best to get back to you!"}
-        </p>
-
         {/* Direct Contact Methods */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-8 mb-12">
           {/* Email Box */}

@@ -2,31 +2,42 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
 import ScrambleText from './ScrambleText'
-import { FileText, ExternalLink, Download, ChevronDown, ChevronUp } from 'lucide-react'
+import { ArrowLeft, FileText, ExternalLink, Download, ChevronDown, ChevronUp } from 'lucide-react'
 
-export default function Resume() {
+export default function Resume({ onBack }) {
   const { lang, t } = useLanguage();
-  const [showResume, setShowResume] = useState(false);
+  const [showResume, setShowResume] = useState(true);
   const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 
   const resumeFileName = lang === 'en' ? 'Shawn_Liu_Resume.pdf' : 'Shawn_Liu_Resume_CN.pdf';
   const resumeUrl = `${baseUrl}Files/${resumeFileName}`;
 
   return (
-    <section id="resume" className="py-20 px-10 md:px-20 max-w-7xl mx-auto relative overflow-hidden">
+    <section id="resume" className="min-h-screen pt-32 pb-24 px-6 md:px-20 max-w-7xl mx-auto relative overflow-hidden">
+      {onBack && (
+        <div className="mb-10">
+          <button
+            onClick={onBack}
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-slate-400 hover:text-primary transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>{lang === 'en' ? 'Back to Home' : '返回首页'}</span>
+          </button>
+        </div>
+      )}
+
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-4xl md:text-6xl font-mono uppercase tracking-widest mb-16 text-center"
+        animate={{ opacity: 1, y: 0 }}
+        className="text-4xl md:text-6xl font-mono uppercase tracking-widest mb-12 text-center"
       >
         <ScrambleText text={t('resume-title') || "Resume"} delay={200} />
       </motion.h2>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
         className="flex flex-col items-center justify-center gap-6"
       >
         {/* Action Buttons */}
@@ -77,6 +88,7 @@ export default function Resume() {
               <div className="w-full h-[800px]">
                 <iframe
                   src={`${resumeUrl}#toolbar=0&navpanes=0&scrollbar=1`}
+                  loading="lazy"
                   className="w-full h-full border-none"
                   title="Shawn Liu Resume"
                 />

@@ -19,7 +19,7 @@ const Linkedin = ({ size = 18 }) => (
   </svg>
 )
 
-export default function Hero() {
+export default function Hero({ onNavigate }) {
   const { t } = useLanguage();
   const [index, setIndex] = useState(0);
   
@@ -46,14 +46,14 @@ export default function Hero() {
           transition={{ delay: 2 }}
           className="flex items-center gap-6"
         >
-          <a href="https://github.com/s655liu" target="_blank" className="flex items-center gap-2 text-slate-500 hover:text-primary transition-colors group">
+          <a href="https://github.com/s655liu" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-slate-500 hover:text-primary transition-colors group">
             <Github size={14} />
-            <span className="opacity-0 group-hover:opacity-100 transition-opacity hidden md:inline">GitHub</span>
+            <span className="hidden md:inline">GitHub</span>
           </a>
           <div className="w-[1px] h-3 bg-white/10 hidden md:block"></div>
-          <a href="https://www.linkedin.com/in/shawn-liu-399448170/" target="_blank" className="flex items-center gap-2 text-slate-500 hover:text-primary transition-colors group">
+          <a href="https://www.linkedin.com/in/shawn-liu-399448170/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-slate-500 hover:text-primary transition-colors group">
             <Linkedin size={14} />
-            <span className="opacity-0 group-hover:opacity-100 transition-opacity hidden md:inline">LinkedIn</span>
+            <span className="hidden md:inline">LinkedIn</span>
           </a>
         </motion.div>
 
@@ -114,13 +114,31 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 1.8 }}
           className="flex flex-wrap gap-8"
         >
-          <a href="#projects" className="group relative px-12 py-6 bg-primary text-black font-bold uppercase tracking-widest overflow-hidden">
+          <a
+            href="#/projects"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('projects');
+              }
+            }}
+            className="group relative px-12 py-6 bg-primary text-black font-bold uppercase tracking-widest overflow-hidden"
+          >
             <span className="relative z-10">{t('hero-view-proj')}</span>
             <motion.div 
               className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"
             />
           </a>
-          <a href="#contact" className="px-12 py-6 border-2 border-primary text-primary font-bold hover:bg-primary hover:text-black transition-all uppercase font-mono tracking-widest text-sm shadow-[0_0_20px_rgba(100,255,218,0.15)]">
+          <a
+            href="#contact"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('#contact');
+              }
+            }}
+            className="px-12 py-6 border-2 border-primary text-primary font-bold hover:bg-primary hover:text-black transition-all uppercase font-mono tracking-widest text-sm shadow-[0_0_20px_rgba(100,255,218,0.15)]"
+          >
              {t('hero-contact-me')}
           </a>
         </motion.div>

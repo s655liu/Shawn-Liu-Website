@@ -5,10 +5,10 @@ import ScrambleText from './ScrambleText'
 const experiences = [
   { company: 'Fortinet', roleKey: 'role-fullstack', date: 'Oct. 2025 - Present', logo: 'fortinet-logo.png' },
   { company: 'Bosda', roleKey: 'role-intern', date: 'Sept. 2024 - Dec. 2024', logo: 'bosda-icon.png' },
-  { company: 'WuXi AppTec', roleKey: 'role-intern', date: 'Jun. 2024 - Aug. 2024', logo: 'wuxi-apptec-logo.png', scale: 'scale-[2.2]' },
+  { company: 'WuXi AppTec', roleKey: 'role-intern', date: 'Jun. 2024 - Aug. 2024', logo: 'wuxi-apptec-logo.png', scale: 'scale-[2.5]' },
   { company: 'SparkLease', roleKey: 'role-intern', date: 'Sept. 2023 - Dec. 2023', logo: 'sparklease-logo.jpg', scale: 'scale-[1.5]' },
-  { company: 'Nokia', roleKey: 'role-se-intern', date: 'Jan. 2023 - Apr. 2023', logo: 'nokia-logo.png' },
-  { company: 'IQVIA', roleKey: 'role-ds-intern', date: 'Aug. 2021 - Dec. 2021', logo: 'iqvia-logo.jpg', scale: 'scale-150' },
+  { company: 'Nokia', roleKey: 'role-se-intern', date: 'Jan. 2023 - Apr. 2023', logo: 'nokia-logo.png', scale: 'scale-[1.45]' },
+  { company: 'IQVIA', roleKey: 'role-ds-intern', date: 'Aug. 2021 - Dec. 2021', logo: 'iqvia-logo.jpg', scale: 'scale-[1.95]' },
 ]
 
 export default function Experience() {

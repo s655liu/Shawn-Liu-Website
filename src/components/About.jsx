@@ -3,7 +3,7 @@ import { useLanguage } from '../context/LanguageContext'
 import ScrambleText from './ScrambleText'
 
 export default function About() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   return (
     <section id="about" className="py-20 px-10 md:px-20 max-w-7xl mx-auto overflow-hidden">
@@ -28,11 +28,33 @@ export default function About() {
         >
           <div className="relative p-8 md:p-12 bg-white/5 border border-white/10 backdrop-blur-xl">
              <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
-             <p className="text-xl md:text-3xl leading-relaxed mb-8 font-light text-slate-200">
-               {t('about-p1')}
+             <p className="text-xl md:text-2xl leading-relaxed mb-4 font-light text-slate-200">
+               {t('about-greeting')}
              </p>
-             <p className="text-lg md:text-xl text-slate-400 font-mono leading-relaxed">
-               {t('about-p2')}
+             <p className="text-base md:text-lg leading-relaxed text-slate-300 mb-6 font-light">
+               {lang === 'en' ? (
+                 <>
+                   I&apos;m a web developer at <strong className="font-bold text-white">Fortinet</strong> based in <strong className="font-bold text-white">Vancouver</strong>. Currently, I focus on full-stack development and integrating AI features into our products.
+                 </>
+               ) : (
+                 <>
+                   我是一名常驻<strong className="font-bold text-white">温哥华</strong>的 <strong className="font-bold text-white">Fortinet</strong> Web 开发工程师，目前专注于全栈开发，并将 AI 功能集成到我们的产品中。
+                 </>
+               )}
+             </p>
+             <p className="text-base md:text-lg leading-relaxed text-slate-300 mb-3 font-light">
+               {t('about-hobbies-intro')}
+             </p>
+             <ul className="space-y-2 mb-6 text-sm md:text-base text-slate-400 font-mono leading-relaxed">
+               {['about-hobby-1', 'about-hobby-2', 'about-hobby-3', 'about-hobby-4'].map((key) => (
+                 <li key={key} className="flex items-start gap-3">
+                   <span className="text-primary shrink-0">-</span>
+                   <span>{t(key)}</span>
+                 </li>
+               ))}
+             </ul>
+             <p className="text-base md:text-lg leading-relaxed text-slate-300 font-light">
+               {t('about-outro')}
              </p>
           </div>
         </motion.div>

@@ -3,9 +3,9 @@ import { motion } from 'framer-motion';
 
 import { useLanguage } from '../context/LanguageContext';
 
-const TerminalContainer = ({ children }) => {
+const TerminalContainer = ({ children, onNavigate }) => {
   const { lang, t } = useLanguage();
-  const [command, setCommand] = useState('ls -hawn');
+  const [command, setCommand] = useState('');
   const [currentDir, setCurrentDir] = useState('~');
   const inputRef = useRef(null);
 
@@ -18,10 +18,10 @@ const TerminalContainer = ({ children }) => {
     'projects/': 'projects',
     'experience': 'experience',
     'experience/': 'experience',
+    'experiences': 'experience',
+    'experiences/': 'experience',
     'education': 'education',
     'education/': 'education',
-    'skills': 'skills',
-    'skills/': 'skills',
     'resume': 'resume',
     'resume/': 'resume',
     
@@ -34,8 +34,6 @@ const TerminalContainer = ({ children }) => {
     '工作经历/': 'experience',
     '教育背景': 'education',
     '教育背景/': 'education',
-    '个人技能': 'skills',
-    '个人技能/': 'skills',
     '简历': 'resume',
     '简历/': 'resume'
   };
@@ -49,12 +47,11 @@ const TerminalContainer = ({ children }) => {
     {
       type: 'output',
       content: (
-        <div className="mt-4 grid grid-cols-2 md:grid-cols-6 gap-4 text-primary/60 text-xs mb-4">
+        <div className="mt-4 grid grid-cols-2 md:grid-cols-5 gap-4 text-primary/60 text-xs mb-4">
           <span>drwxr-xr-x  {t('term-about')}</span>
           <span>drwxr-xr-x  {t('term-proj')}</span>
           <span>drwxr-xr-x  {t('term-exp')}</span>
           <span>drwxr-xr-x  {t('term-edu')}</span>
-          <span>drwxr-xr-x  {t('term-skills')}</span>
           <span>drwxr-xr-x  {t('term-resume')}</span>
         </div>
       )
@@ -81,12 +78,11 @@ const TerminalContainer = ({ children }) => {
       return;
     } else if (cmd === 'ls') {
       output = (
-        <div className="mt-4 grid grid-cols-2 md:grid-cols-6 gap-4 text-primary/60 text-xs mb-4">
+        <div className="mt-4 grid grid-cols-2 md:grid-cols-5 gap-4 text-primary/60 text-xs mb-4">
           <span>drwxr-xr-x  {t('term-about')}</span>
           <span>drwxr-xr-x  {t('term-proj')}</span>
           <span>drwxr-xr-x  {t('term-exp')}</span>
           <span>drwxr-xr-x  {t('term-edu')}</span>
-          <span>drwxr-xr-x  {t('term-skills')}</span>
           <span>drwxr-xr-x  {t('term-resume')}</span>
         </div>
       );
@@ -99,7 +95,11 @@ const TerminalContainer = ({ children }) => {
         if (hero) hero.scrollIntoView({ behavior: 'smooth' });
       } else {
         const target = folders[folderArg] || folders[folderArg.toLowerCase()];
-        if (target) {
+        if ((target === 'projects' || target === 'resume') && onNavigate) {
+          nextDir = `~/${target}`;
+          output = <div className="text-primary text-xs mt-1 mb-2 font-mono">{lang === 'en' ? `cd: opening ${folderArg} page` : `cd: 正在打开 ${folderArg} 页面`}</div>;
+          onNavigate(target);
+        } else if (target) {
           nextDir = `~/${target}`;
           output = <div className="text-primary text-xs mt-1 mb-2 font-mono">{lang === 'en' ? `cd: successfully navigated to ${folderArg}` : `cd: 成功跳转至 ${folderArg}`}</div>;
           const element = document.getElementById(target);
@@ -157,26 +157,25 @@ const TerminalContainer = ({ children }) => {
   };
 
   return (
-    <div className="max-w-[95%] lg:max-w-[1600px] mx-auto px-2 md:px-10 py-20">
-      {/* Terminal Top Bar */}
-      <div className="bg-[#121214] border border-white/10 rounded-t-xl p-4 flex items-center justify-between">
-        <div className="flex gap-2">
-          <div className="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
-          <div className="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
-          <div className="w-3 h-3 rounded-full bg-[#27c93f]"></div>
+    <>
+      <div className="max-w-7xl mx-auto px-6 md:px-20 pt-20 pb-4">
+        {/* Terminal Top Bar */}
+        <div className="bg-[#121214] border border-white/10 rounded-t-xl p-4 flex items-center justify-between">
+          <div className="flex gap-2">
+            <div className="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
+            <div className="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
+            <div className="w-3 h-3 rounded-full bg-[#27c93f]"></div>
+          </div>
+          <div className="text-[10px] font-mono text-slate-500 tracking-[0.2em] uppercase">
+            shawn — zsh — 80x24
+          </div>
+          <div className="w-12"></div>
         </div>
-        <div className="text-[10px] font-mono text-slate-500 tracking-[0.2em] uppercase">
-          shawn — zsh — 80x24
-        </div>
-        <div className="w-12"></div>
-      </div>
 
-      {/* Terminal Body Wrapping Children */}
-      <div className="bg-[#0a0a0c]/40 backdrop-blur-xl border-x border-b border-white/10 rounded-b-xl overflow-hidden">
-        {/* Terminal Prompt Header (Sticks to top of container) */}
-        <div 
+        {/* Standalone Terminal Body */}
+        <div
           onClick={focusInput}
-          className="p-8 font-mono text-sm md:text-base border-b border-white/5 bg-white/[0.02] cursor-text"
+          className="bg-[#0a0a0c]/40 backdrop-blur-xl border-x border-b border-white/10 rounded-b-xl overflow-hidden p-8 font-mono text-sm md:text-base cursor-text"
         >
           {/* History lines */}
           {history.map((item, index) => {
@@ -219,18 +218,18 @@ const TerminalContainer = ({ children }) => {
               <motion.span 
                 animate={{ opacity: [1, 0] }}
                 transition={{ duration: 0.8, repeat: Infinity }}
-                className="w-2 h-4d:w-2 md:h-5 bg-primary ml-0.5 shrink-0 inline-block align-middle"
+                className="w-2 h-4 md:w-2 md:h-5 bg-primary ml-0.5 shrink-0 inline-block align-middle"
               />
             </div>
           </div>
         </div>
-
-        {/* Content Section */}
-        <div className="relative">
-          {children}
-        </div>
       </div>
-    </div>
+
+      {/* Content Sections (no enclosing box) */}
+      <div className="relative">
+        {children}
+      </div>
+    </>
   );
 };
 
