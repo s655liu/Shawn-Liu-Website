@@ -60,7 +60,7 @@ export default function Projects({ onBack }) {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-16 border-b border-white/10 pb-8"
+        className="mb-16"
       >
         <h2 className="text-4xl md:text-6xl font-mono uppercase tracking-widest">
           <ScrambleText text={t('proj-title') || "Featured Projects"} delay={200} />

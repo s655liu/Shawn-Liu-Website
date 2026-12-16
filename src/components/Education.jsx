@@ -36,7 +36,7 @@ export default function Education() {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="text-4xl md:text-6xl font-mono uppercase tracking-widest mb-20 border-b border-white/5 pb-8"
+        className="text-4xl md:text-6xl font-mono uppercase tracking-widest mb-20"
       >
         <ScrambleText text={t('edu-title') || "Education"} delay={200} />
       </motion.h2>

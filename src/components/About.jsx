@@ -12,7 +12,7 @@ export default function About() {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 1 }}
-        className="text-4xl md:text-6xl font-heading mb-20 text-primary border-b border-primary/20 pb-4 inline-block tracking-widest uppercase font-mono"
+        className="text-4xl md:text-6xl font-heading mb-20 text-primary inline-block tracking-widest uppercase font-mono"
       >
         <ScrambleText text={t('about-title') || "About Me"} delay={200} />
       </motion.h2>

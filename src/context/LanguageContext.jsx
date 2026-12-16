@@ -4,7 +4,7 @@ const translations = {
     en: {
         "nav-home": "Home", "nav-about": "About", "nav-projects": "Projects", "nav-exp": "Experiences", "nav-contact": "Contact", "nav-resume": "Resume", "nav-edu": "Education", "nav-more": "More", "nav-zhihu": "ZhiHu Post Collection",
         "zhihu-title": "ZhiHu Post Collection",
-        "zhihu-subtitle": "A curated collection of my articles, technical notes, and thoughts on Zhihu.",
+        "zhihu-subtitle": "A curated collection of articles on Zhihu.",
         "zhihu-empty-title": "Collection Coming Soon",
         "zhihu-empty-desc": "Selected Zhihu posts are being curated and will appear here shortly.",
         "zhihu-read": "Read on Zhihu",
@@ -53,7 +53,7 @@ const translations = {
     cn: {
         "nav-home": "首页", "nav-about": "关于", "nav-projects": "项目", "nav-exp": "工作经历", "nav-contact": "联系", "nav-resume": "简历", "nav-edu": "教育背景", "nav-more": "更多", "nav-zhihu": "知乎文章合集",
         "zhihu-title": "知乎文章合集",
-        "zhihu-subtitle": "我在知乎上整理的技术文章、学习笔记与思考合集。",
+        "zhihu-subtitle": "精选知乎文章合集。",
         "zhihu-empty-title": "文章整理中",
         "zhihu-empty-desc": "知乎精选文章正在陆续整理并添加中，敬请期待。",
         "zhihu-read": "前往知乎阅读",

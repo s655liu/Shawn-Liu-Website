@@ -34,7 +34,7 @@ export default function ZhihuPosts({ onBack }) {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-16 border-b border-white/10 pb-10"
+        className="mb-16"
       >
         <span className="text-xs font-mono text-primary tracking-[0.3em] uppercase mb-4 block">
           MORE // ZHIHU
