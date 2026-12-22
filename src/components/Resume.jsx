@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence } from 'motion/react'
 import { useLanguage } from '../context/LanguageContext'
 import ScrambleText from './ScrambleText'
 import { ArrowLeft, FileText, ExternalLink, Download, ChevronDown, ChevronUp } from 'lucide-react'
