@@ -1,8 +1,8 @@
-import { createContext, useState, useContext } from 'react';
+import { createContext, useState, useContext, useEffect } from 'react';
 
 const translations = {
     en: {
-        "nav-home": "Home", "nav-about": "About", "nav-projects": "Projects", "nav-exp": "Experiences", "nav-contact": "Contact", "nav-resume": "Resume", "nav-edu": "Education", "nav-more": "More", "nav-zhihu": "ZhiHu Post Collection",
+        "nav-home": "Home", "nav-overview": "Overview", "nav-about": "About", "nav-projects": "Projects", "nav-exp": "Experiences", "nav-contact": "Contact", "nav-resume": "Resume", "nav-edu": "Education", "nav-more": "More", "nav-zhihu": "ZhiHu Post Collection", "nav-zhihu-short": "Zhihu",
         "zhihu-title": "ZhiHu Post Collection",
         "zhihu-subtitle": "A curated collection of articles on Zhihu.",
         "zhihu-empty-title": "Collection Coming Soon",
@@ -36,6 +36,7 @@ const translations = {
         "edu-gt-school": "Georgia Institute of Technology",
         "edu-gt-degree": "Master of Science in Computer Science",
         "edu-gt-courses": "Main Courses: Artificial Intelligence",
+        "edu-uw-school": "University of Waterloo",
         "contact-email": "Email",
         "contact-phone": "Phone",
         "contact-socials": "Socials & Networks",
@@ -55,7 +56,7 @@ const translations = {
         "resume-title": "Resume"
     },
     cn: {
-        "nav-home": "首页", "nav-about": "关于", "nav-projects": "项目", "nav-exp": "工作经历", "nav-contact": "联系", "nav-resume": "简历", "nav-edu": "教育背景", "nav-more": "更多", "nav-zhihu": "知乎文章合集",
+        "nav-home": "首页", "nav-overview": "首页", "nav-about": "关于", "nav-projects": "项目", "nav-exp": "工作经历", "nav-contact": "联系", "nav-resume": "简历", "nav-edu": "教育背景", "nav-more": "更多", "nav-zhihu": "知乎文章合集", "nav-zhihu-short": "知乎",
         "zhihu-title": "知乎文章合集",
         "zhihu-subtitle": "精选知乎文章合集。",
         "zhihu-empty-title": "文章整理中",
@@ -89,6 +90,7 @@ const translations = {
         "edu-gt-school": "佐治亚理工学院 (Georgia Tech)",
         "edu-gt-degree": "计算机科学硕士",
         "edu-gt-courses": "主修课程：人工智能",
+        "edu-uw-school": "滑铁卢大学 (University of Waterloo)",
         "contact-email": "电子邮箱",
         "contact-phone": "电话号码",
         "contact-socials": "社交账号与网络",
@@ -118,6 +120,11 @@ export const LanguageProvider = ({ children }) => {
     });
 
     const t = (key) => translations[lang][key] || key;
+
+    useEffect(() => {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === 'cn' ? 'zh-CN' : 'en';
+    }, [lang]);
 
     const toggleLang = () => {
         const nextLang = lang === 'en' ? 'cn' : 'en';

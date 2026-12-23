@@ -1,17 +1,90 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="/Images/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shawn Liu Website</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Shawn Liu — Full-Stack & AI Engineer</title>
+  <meta name="description" content="Shawn Liu — Full-Stack Web Developer at Fortinet in Vancouver, building web platforms and AI agent workflows. MSCS at Georgia Tech, CS Honours from University of Waterloo." />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shawn-liu-website.vercel.app/" />
+  <meta property="og:title" content="Shawn Liu — Full-Stack & AI Engineer" />
+  <meta property="og:description" content="Full-Stack Web Developer at Fortinet in Vancouver. Projects, engineering experience, and bilingual essays." />
+  <meta property="og:image" content="https://shawn-liu-website.vercel.app/Images/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Shawn Liu — Full-Stack Web & AI Engineer at Fortinet" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shawn Liu — Full-Stack & AI Engineer" />
+  <meta name="twitter:description" content="Full-Stack Web Developer at Fortinet in Vancouver. Projects, engineering experience, and bilingual essays." />
+  <meta name="twitter:image" content="https://shawn-liu-website.vercel.app/Images/og-card.jpg" />
+
+  <!-- Typography: Option C (Instrument Serif + Work Sans + Commit Mono) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('lang') === 'cn' ? 'cn' : 'en';
+        document.documentElement.dataset.lang = saved;
+        document.documentElement.lang = saved === 'cn' ? 'zh-CN' : 'en';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Orbitron:wght@400;700&family=Space+Mono:wght@400;700&display=swap"
-    rel="stylesheet">
-  <meta name="description" content="Personal portfolio of Shawn Liu, a Full Stack Web Developer at Fortinet." />
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/@fontsource/commit-mono@5/400.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/@fontsource/commit-mono@5/700.css"
+    rel="stylesheet"
+  />
+
+  <!-- Person Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Shawn Liu",
+      "alternateName": "刘上达",
+      "url": "https://shawn-liu-website.vercel.app/",
+      "jobTitle": "Full Stack Web Developer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Fortinet"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Georgia Institute of Technology"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Waterloo"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Vancouver",
+        "addressRegion": "BC",
+        "addressCountry": "CA"
+      },
+      "sameAs": [
+        "https://github.com/s655liu",
+        "https://www.linkedin.com/in/shawn-liu-399448170/",
+        "https://www.instagram.com/sshawn.liu/"
+      ]
+    }
+  </script>
 </head>
 
 <body>

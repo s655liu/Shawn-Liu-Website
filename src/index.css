@@ -2,12 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Global Typography — Option C (Editorial Technologist): Instrument Serif + Editorial CJK Serif + Work Sans + Commit Mono */
 :root {
-  --font-mono: 'Space Mono', monospace;
-  --font-inter: 'Inter', sans-serif;
-  --bg-dark: #0a0a0c;
-  --primary: #64ffda;
-  --accent: #ff4757;
+  --font-display: 'Instrument Serif', 'Songti SC', 'Noto Serif SC', Georgia, serif;
+  --font-sans: 'Work Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'Commit Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg-canvas: #09090b;
+  --bg-surface-1: #111216;
+  --bg-surface-2: #181a20;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --fg-primary: #f4f4f6;
+  --fg-secondary: #a1a1aa;
+  --fg-muted: #71717a;
+  --accent-primary: #5eead4;
+  --accent-ink: #061311;
+
+  color-scheme: dark;
+  scrollbar-color: #27272a #09090b;
+  scrollbar-width: thin;
 }
 
 * {
@@ -16,12 +30,108 @@
   box-sizing: border-box;
 }
 
-html, body {
-  background-color: var(--bg-dark);
-  color: #fff;
-  font-family: var(--font-inter);
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  caret-color: var(--accent-primary);
+}
+
+::selection {
+  background-color: rgba(94, 234, 212, 0.22);
+  color: #5eead4;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+/* Authentic editorial serif weight & optical tracking across all languages (Instrument Serif ships at 400) */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.012em;
+  font-weight: 400;
+  font-synthesis-weight: none;
+}
+
+.font-sans {
+  font-family: var(--font-sans);
 }
 
 .font-mono {
   font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Colorion #82 Ghostwrite (shimmer) adapted to monochrome/jade terminal telemetry */
+.fx-terminal-shimmer {
+  color: transparent;
+  background: linear-gradient(
+      90deg,
+      rgba(161, 161, 170, 0.85) 0 38%,
+      rgba(244, 244, 246, 0.95) 48%,
+      #5eead4 50%,
+      rgba(244, 244, 246, 0.95) 52%,
+      rgba(161, 161, 170, 0.85) 62% 100%
+    )
+    0 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: fx-terminal-shimmer 7s linear infinite;
+}
+
+@keyframes fx-terminal-shimmer {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-terminal-shimmer {
+    animation: none !important;
+    color: var(--fg-secondary);
+    background: none;
+  }
+}
+
+/* Custom WebKit Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
 }

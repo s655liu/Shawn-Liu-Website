@@ -1,94 +1,96 @@
 import { motion } from 'motion/react'
 import { useLanguage } from '../context/LanguageContext'
-import ScrambleText from './ScrambleText'
 
 export default function About() {
-  const { lang, t } = useLanguage();
+  const { lang, t } = useLanguage()
+  const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`
 
   return (
-    <section id="about" className="py-20 px-10 md:px-20 max-w-7xl mx-auto overflow-hidden">
-      <motion.h2 
-        initial={{ opacity: 0, x: -50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1 }}
-        className="text-4xl md:text-6xl font-heading mb-20 text-primary inline-block tracking-widest uppercase font-mono"
+    <section id="about" className="pt-20 pb-16 px-5 sm:px-8 md:px-16 max-w-6xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className="mb-12"
       >
-        <ScrambleText text={t('about-title') || "About Me"} delay={200} />
-      </motion.h2>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-semibold tracking-[-0.03em] text-ink-primary">
+          {t('about-title') || 'About Me'}
+        </h2>
+      </motion.div>
 
-      <div className="grid lg:grid-cols-12 gap-16 items-center">
-        {/* About Text Content - Left */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Narrative Column */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="lg:col-span-8"
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-7 p-6 sm:p-9 rounded-2xl bg-surface-1/85 border border-white/[0.08] shadow-surface"
         >
-          <div className="relative p-8 md:p-12 bg-white/5 border border-white/10 backdrop-blur-xl">
-             <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
-             <p className="text-xl md:text-2xl leading-relaxed mb-4 font-light text-slate-200">
-               {t('about-greeting')}
-             </p>
-             <p className="text-base md:text-lg leading-relaxed text-slate-300 mb-6 font-light">
-               {lang === 'en' ? (
-                 <>
-                   I&apos;m a web developer at <strong className="font-bold text-white">Fortinet</strong> based in <strong className="font-bold text-white">Vancouver</strong>. Currently, I focus on full-stack development and integrating AI features into our products.
-                 </>
-               ) : (
-                 <>
-                   我是一名常驻<strong className="font-bold text-white">温哥华</strong>的 <strong className="font-bold text-white">Fortinet</strong> Web 开发工程师，目前专注于全栈开发，并将 AI 功能集成到我们的产品中。
-                 </>
-               )}
-             </p>
-             <p className="text-base md:text-lg leading-relaxed text-slate-300 mb-3 font-light">
-               {t('about-hobbies-intro')}
-             </p>
-             <ul className="space-y-2 mb-6 text-sm md:text-base text-slate-400 font-mono leading-relaxed">
-               {['about-hobby-1', 'about-hobby-2', 'about-hobby-3', 'about-hobby-4'].map((key) => (
-                 <li key={key} className="flex items-start gap-3">
-                   <span className="text-primary shrink-0">-</span>
-                   <span>{t(key)}</span>
-                 </li>
-               ))}
-             </ul>
-             <p className="text-base md:text-lg leading-relaxed text-slate-300 font-light">
-               {t('about-outro')}
-             </p>
-          </div>
+          <p className="text-xl sm:text-2xl font-display font-medium text-ink-primary mb-4">
+            {t('about-greeting')}
+          </p>
+
+          <p className="text-base sm:text-lg leading-relaxed text-ink-secondary mb-6 max-w-[65ch]">
+            {lang === 'en' ? (
+              <>
+                I&apos;m a web developer at{' '}
+                <strong className="font-semibold text-ink-primary">Fortinet</strong> based in{' '}
+                <strong className="font-semibold text-ink-primary">Vancouver</strong>. Currently, I focus on full-stack development and integrating AI features into our products.
+              </>
+            ) : (
+              <>
+                我是一名常驻<strong className="font-semibold text-ink-primary">温哥华</strong>的{' '}
+                <strong className="font-semibold text-ink-primary">Fortinet</strong> Web 开发工程师，目前专注于全栈开发，并将 AI 功能集成到我们的产品中。
+              </>
+            )}
+          </p>
+
+          <p className="text-base font-medium text-ink-primary mb-3">
+            {t('about-hobbies-intro')}
+          </p>
+
+          <ul className="space-y-2.5 mb-6 text-sm sm:text-base text-ink-secondary leading-relaxed max-w-[62ch]">
+            {['about-hobby-1', 'about-hobby-2', 'about-hobby-3', 'about-hobby-4'].map((key) => (
+              <li key={key} className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary/85 mt-2.5 shrink-0" />
+                <span>{t(key)}</span>
+              </li>
+            ))}
+          </ul>
+
+          <p className="text-base sm:text-lg leading-relaxed text-ink-secondary max-w-[65ch]">
+            {t('about-outro')}
+          </p>
         </motion.div>
 
-        {/* Profile Image with Technical Frame - Right */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9, x: 50 }}
-          whileInView={{ opacity: 1, scale: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="lg:col-span-4 relative group"
+        {/* Authentic Portrait Card */}
+        <motion.figure
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.45, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-5 rounded-2xl bg-surface-1/85 border border-white/[0.08] p-2.5 shadow-surface"
         >
-          {/* Technical Borders */}
-          <div className="absolute -top-4 -left-4 w-8 h-8 border-t-2 border-l-2 border-primary"></div>
-          <div className="absolute -bottom-4 -right-4 w-8 h-8 border-b-2 border-r-2 border-primary"></div>
-          <div className="absolute top-0 right-0 text-[10px] font-mono text-primary/50 vertical-text py-4 tracking-tighter hidden md:block">
-            SCAN_001 // IMG_REF_314
-          </div>
-
-          <div className="relative overflow-hidden aspect-[4/5] bg-white/5 border border-white/10 shadow-2xl">
-            <img 
-              src={`${import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`}Images/Me in Xi'an.png`} 
-              alt="Me in Xi'an" 
-              className="w-full h-full object-cover transition-all duration-700 filter brightness-90 contrast-125 sepia-[0.1] hue-rotate-[-10deg] group-hover:filter-none group-hover:scale-105"
+          <div className="overflow-hidden rounded-xl aspect-[4/5] bg-surface-2">
+            <img
+              src={`${baseUrl}Images/Me in Xi'an.jpg`}
+              alt={lang === 'en' ? "Shawn Liu visiting Xi'an" : '刘上达在西安'}
+              loading="lazy"
+              decoding="async"
+              width="960"
+              height="1280"
+              className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]"
             />
-            {/* Scanline Overlay */}
-            <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(100,255,218,0.03),rgba(0,0,0,0),rgba(100,255,218,0.03))] bg-[length:100%_2px,3px_100%] opacity-30"></div>
           </div>
-          
-          <div className="mt-4 flex justify-between items-center font-mono text-[10px] text-primary">
-            <span>[ SYSTEM_ACTIVE ]</span>
-            <span>SHAWN_LIU.EXE</span>
-          </div>
-        </motion.div>
+          <figcaption className="px-2 pt-3 pb-1 flex items-center justify-between text-xs font-mono text-ink-secondary">
+            <span>{lang === 'en' ? "Xi'an, Shaanxi" : '陕西 · 西安'}</span>
+            <span className="text-ink-muted">34.2658° N, 108.9541° E</span>
+          </figcaption>
+        </motion.figure>
       </div>
     </section>
   )

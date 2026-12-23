@@ -1,162 +1,238 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { useState, useEffect, useRef } from 'react'
+import { motion, AnimatePresence, useMotionValue, useSpring } from 'motion/react'
+import { ArrowRight, MapPin } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
-import ScrambleText from './ScrambleText'
-import { MapPin } from 'lucide-react'
 
-// Manual SVGs for Brand Icons
-const Github = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+const GithubIcon = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
   </svg>
 )
 
-const Linkedin = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-    <rect x="2" y="9" width="4" height="12"></rect>
-    <circle cx="4" cy="4" r="2"></circle>
+const LinkedinIcon = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect x="2" y="9" width="4" height="12" />
+    <circle cx="4" cy="4" r="2" />
   </svg>
 )
+
+function MagneticPrimaryButton({ href, onClick, children }) {
+  const ref = useRef(null)
+  const [finePointer, setFinePointer] = useState(false)
+
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+  const labelX = useMotionValue(0)
+  const labelY = useMotionValue(0)
+
+  const springCfg = { stiffness: 320, damping: 24, mass: 0.4 }
+  const sx = useSpring(x, springCfg)
+  const sy = useSpring(y, springCfg)
+  const slx = useSpring(labelX, springCfg)
+  const sly = useSpring(labelY, springCfg)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setFinePointer(mq.matches && !rm.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    rm.addEventListener('change', sync)
+    return () => {
+      mq.removeEventListener('change', sync)
+      rm.removeEventListener('change', sync)
+    }
+  }, [])
+
+  const handlePointerMove = (e) => {
+    if (!finePointer || !ref.current) return
+    const rect = ref.current.getBoundingClientRect()
+    const offsetX = e.clientX - (rect.left + rect.width / 2)
+    const offsetY = e.clientY - (rect.top + rect.height / 2)
+    const clamp = (v, max) => Math.max(-max, Math.min(max, v))
+
+    x.set(clamp(offsetX * 0.18, 7))
+    y.set(clamp(offsetY * 0.18, 7))
+    labelX.set(clamp(offsetX * 0.28, 11))
+    labelY.set(clamp(offsetY * 0.28, 11))
+  }
+
+  const handlePointerLeave = () => {
+    x.set(0)
+    y.set(0)
+    labelX.set(0)
+    labelY.set(0)
+  }
+
+  return (
+    <motion.a
+      ref={ref}
+      href={href}
+      onClick={onClick}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={finePointer ? { x: sx, y: sy } : undefined}
+      className="group inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-primary text-primary-ink font-semibold text-sm sm:text-base hover:bg-primary/90 active:scale-[0.98] transition-colors"
+    >
+      <motion.span
+        style={finePointer ? { x: slx, y: sly } : undefined}
+        className="inline-flex items-center gap-2.5"
+      >
+        {children}
+        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+      </motion.span>
+    </motion.a>
+  )
+}
 
 export default function Hero({ onNavigate }) {
-  const { t } = useLanguage();
-  const [index, setIndex] = useState(0);
-  
+  const { t } = useLanguage()
+  const [index, setIndex] = useState(0)
+  const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`
+
   const phrases = [
     `${t('hero-im-a')} ${t('hero-text-1')}`,
     t('hero-text-2'),
-    t('hero-text-3')
-  ];
+    t('hero-text-3'),
+  ]
 
   useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return undefined
+
     const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % phrases.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, [phrases.length]);
+      setIndex((prev) => (prev + 1) % phrases.length)
+    }, 5200)
+    return () => clearInterval(timer)
+  }, [phrases.length])
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center px-10 md:px-20 overflow-hidden">
-      {/* Bottom-Right Status Bar (Socials + Location) */}
-      <div className="absolute bottom-10 right-10 flex flex-col items-end gap-5 z-30 font-mono text-[10px] tracking-[0.2em] uppercase bg-black/40 backdrop-blur-md p-4 border border-white/5 md:bg-transparent md:backdrop-blur-none md:p-0 md:border-none">
-        <motion.div 
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2 }}
-          className="flex items-center gap-6"
-        >
-          <a href="https://github.com/s655liu" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-slate-500 hover:text-primary transition-colors group">
-            <Github size={14} />
-            <span className="hidden md:inline">GitHub</span>
-          </a>
-          <div className="w-[1px] h-3 bg-white/10 hidden md:block"></div>
-          <a href="https://www.linkedin.com/in/shawn-liu-399448170/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-slate-500 hover:text-primary transition-colors group">
-            <Linkedin size={14} />
-            <span className="hidden md:inline">LinkedIn</span>
-          </a>
-        </motion.div>
-
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.5 }}
-          className="flex items-center gap-3 text-slate-500"
-        >
-          <MapPin size={12} className="text-primary" />
-          {t('hero-location')} // 49.2827° N, 123.1207° W
-        </motion.div>
+    <section
+      id="hero"
+      className="relative min-h-dvh flex flex-col justify-between pt-28 pb-12 px-5 sm:px-8 md:px-16 max-w-6xl mx-auto"
+    >
+      {/* Hero Atmospheric Photography Backdrop */}
+      <div
+        aria-hidden="true"
+        className="fixed top-0 right-0 w-full lg:w-3/5 h-screen pointer-events-none -z-10 overflow-hidden opacity-25 lg:opacity-35"
+      >
+        <img
+          src={`${baseUrl}Images/Shanghai_1.jpg`}
+          alt=""
+          width="1920"
+          height="1440"
+          fetchPriority="high"
+          decoding="async"
+          className="w-full h-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/70" />
       </div>
 
-      <div className="z-10 max-w-5xl pt-20">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-primary font-mono tracking-[0.3em] text-xs uppercase mb-6 block"
+      <div className="my-auto py-12 max-w-3xl">
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="text-sm sm:text-base text-ink-secondary font-medium mb-4"
         >
-          <ScrambleText text={t('hero-hi') || "HI, I'M"} delay={500} />
-        </motion.div>
-        
-        <div className="overflow-hidden mb-6">
-          <motion.h1 
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="text-7xl md:text-[10rem] font-bold leading-[0.9] tracking-tighter"
-          >
-            <ScrambleText text={t('hero-name') || "Shawn Liu"} delay={800} speed={40} />
-          </motion.h1>
-        </div>
+          {t('hero-hi')}
+        </motion.p>
 
-        {/* Alternating Hero Text */}
-        <div className="h-24 md:h-20 flex items-center mb-12">
+        <motion.h1
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-display font-semibold leading-[0.98] tracking-[-0.035em] text-ink-primary mb-6"
+        >
+          {t('hero-name') || 'Shawn Liu'}
+        </motion.h1>
+
+        {/* Calm Crossfading Positioning Line */}
+        <div className="min-h-[3.5rem] sm:min-h-[2.75rem] flex items-center mb-10 max-w-2xl">
           <AnimatePresence mode="wait">
-            <motion.div 
+            <motion.p
               key={index}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.6, ease: "anticipate" }}
-              className="text-xl md:text-3xl lg:text-4xl text-white font-mono flex items-center gap-6"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+              className="text-lg sm:text-xl md:text-2xl text-ink-secondary font-normal leading-snug"
             >
-              <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse shrink-0"></div>
-              <span>
-                 {phrases[index]}
-              </span>
-            </motion.div>
+              {phrases[index]}
+            </motion.p>
           </AnimatePresence>
         </div>
 
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+        {/* Single Primary CTA + Quiet Secondary Link */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.8 }}
-          className="flex flex-wrap gap-8"
+          transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center gap-5 sm:gap-7"
         >
-          <a
+          <MagneticPrimaryButton
             href="#/projects"
             onClick={(e) => {
               if (onNavigate) {
-                e.preventDefault();
-                onNavigate('projects');
+                e.preventDefault()
+                onNavigate('projects')
               }
             }}
-            className="group relative px-12 py-6 bg-primary text-black font-bold uppercase tracking-widest overflow-hidden"
           >
-            <span className="relative z-10">{t('hero-view-proj')}</span>
-            <motion.div 
-              className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"
-            />
-          </a>
+            {t('hero-view-proj')}
+          </MagneticPrimaryButton>
+
           <a
             href="#contact"
             onClick={(e) => {
               if (onNavigate) {
-                e.preventDefault();
-                onNavigate('#contact');
+                e.preventDefault()
+                onNavigate('#contact')
               }
             }}
-            className="px-12 py-6 border-2 border-primary text-primary font-bold hover:bg-primary hover:text-black transition-all uppercase font-mono tracking-widest text-sm shadow-[0_0_20px_rgba(100,255,218,0.15)]"
+            className="min-h-[44px] inline-flex items-center px-2 text-sm sm:text-base font-medium text-ink-secondary hover:text-ink-primary underline decoration-white/20 hover:decoration-primary transition-colors"
           >
-             {t('hero-contact-me')}
+            {t('hero-contact-me')}
           </a>
         </motion.div>
       </div>
 
-      {/* Hero Background Image */}
-      <motion.div 
-        initial={{ opacity: 0, scale: 1.1 }}
-        animate={{ opacity: 0.3, scale: 1 }}
-        transition={{ duration: 3, delay: 0.5 }}
-        className="absolute left-0 bottom-0 top-0 w-3/4 hidden lg:block pointer-events-none -z-10"
+      {/* Grounded Metadata Footer Strip */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.25 }}
+        className="pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink-secondary"
       >
-        <img 
-          src={`${import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`}Images/Shanghai_1.png`} 
-          alt="SHANGHAI" 
-          className="w-full h-full object-cover" 
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#0a0a0c]/60 to-[#0a0a0c]"></div>
+        <div className="flex items-center gap-2.5 tabular-nums">
+          <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
+          <span>{t('hero-location')} · 49.2827° N, 123.1207° W</span>
+        </div>
+
+        <div className="flex items-center gap-5">
+          <a
+            href="https://github.com/s655liu"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[36px] inline-flex items-center gap-2 text-ink-secondary hover:text-primary transition-colors"
+          >
+            <GithubIcon size={15} />
+            <span>GitHub</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/shawn-liu-399448170/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[36px] inline-flex items-center gap-2 text-ink-secondary hover:text-primary transition-colors"
+          >
+            <LinkedinIcon size={15} />
+            <span>LinkedIn</span>
+          </a>
+        </div>
       </motion.div>
     </section>
   )

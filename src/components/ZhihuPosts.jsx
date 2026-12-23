@@ -1,25 +1,7 @@
 import { motion } from 'motion/react'
-import { ArrowLeft, BookOpen, ExternalLink, User } from 'lucide-react'
+import { ArrowLeft, BookOpen, ArrowUpRight, User } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
-import ScrambleText from './ScrambleText'
 
-// Organize Zhihu posts into subsections here:
-// {
-//   id: 'politics',
-//   titleKey: 'zhihu-section-politics',
-//   title: { en: 'Politics', cn: '政治' },
-//   posts: [
-//     {
-//       id: 'politics-1',
-//       title: { en: 'Article Title', cn: '文章标题' },
-//       author: { en: 'Author Name', cn: '作者名' },
-//       excerpt: { en: 'First few words of the article...', cn: '文章开头几句话...' },
-//       date: '2026-04', // optional
-//       tags: ['Politics'], // optional
-//       link: 'https://www.zhihu.com/question/.../answer/...'
-//     }
-//   ]
-// }
 const zhihuSections = [
   {
     id: 'politics',
@@ -50,55 +32,44 @@ export default function ZhihuPosts({ onBack }) {
   const totalPosts = zhihuSections.reduce((sum, section) => sum + section.posts.length, 0)
 
   return (
-    <section id="zhihu" className="min-h-screen pt-32 pb-24 px-4 sm:px-6 md:px-20 max-w-7xl mx-auto">
+    <section id="zhihu" className="min-h-screen pt-28 pb-24 px-5 sm:px-8 md:px-16 max-w-6xl mx-auto">
       {onBack && (
-        <div className="mb-10">
+        <div className="mb-8">
           <button
+            type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-slate-400 hover:text-primary transition-colors"
+            className="min-h-[40px] inline-flex items-center gap-2 text-xs font-mono text-ink-secondary hover:text-primary transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>{lang === 'en' ? 'Back to Home' : '返回首页'}</span>
+            <span>{lang === 'en' ? 'Back to Overview' : '返回首页'}</span>
           </button>
         </div>
       )}
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-16"
-      >
-        <span className="text-xs font-mono text-primary tracking-[0.3em] uppercase mb-4 block">
-          MORE // ZHIHU
-        </span>
-        <h2 className="text-3xl sm:text-4xl md:text-6xl font-mono uppercase tracking-widest mb-4 break-words">
-          <ScrambleText text={t('zhihu-title') || 'ZhiHu Post Collection'} delay={200} />
-        </h2>
-        <p className="text-slate-400 font-mono text-sm md:text-base max-w-2xl leading-relaxed">
+      <div className="mb-14">
+        <h1 className="text-4xl sm:text-5xl font-display font-semibold tracking-[-0.03em] text-ink-primary mb-3 break-words">
+          {t('zhihu-title') || 'ZhiHu Post Collection'}
+        </h1>
+        <p className="text-ink-secondary text-base max-w-2xl leading-relaxed">
           {t('zhihu-subtitle')}
         </p>
-      </motion.div>
+      </div>
 
       {totalPosts === 0 ? (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
-          className="bg-[#121214]/80 border border-white/10 rounded-2xl p-10 md:p-16 backdrop-blur-md flex flex-col items-center text-center gap-5"
-        >
-          <div className="w-14 h-14 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center text-primary">
-            <BookOpen className="w-6 h-6" />
+        <div className="bg-surface-1/85 border border-white/[0.08] rounded-2xl p-10 md:p-14 shadow-surface flex flex-col items-start gap-4 max-w-2xl">
+          <div className="w-12 h-12 rounded-xl bg-primary/12 border border-primary/25 flex items-center justify-center text-primary">
+            <BookOpen className="w-5 h-5" />
           </div>
-          <h3 className="text-2xl md:text-3xl font-heading font-bold tracking-tight text-white">
+          <h2 className="text-2xl font-display font-semibold tracking-tight text-ink-primary">
             {t('zhihu-empty-title')}
-          </h3>
-          <p className="text-slate-400 font-mono text-sm max-w-md leading-relaxed">
+          </h2>
+          <p className="text-ink-secondary text-sm sm:text-base leading-relaxed">
             {t('zhihu-empty-desc')}
           </p>
-        </motion.div>
+        </div>
       ) : (
-        <div className="space-y-16">
-          {zhihuSections.map((section, sectionIndex) => {
+        <div className="space-y-14">
+          {zhihuSections.map((section) => {
             const sectionTitle = section.titleKey
               ? t(section.titleKey)
               : getLocalized(section.title, lang)
@@ -109,27 +80,17 @@ export default function ZhihuPosts({ onBack }) {
 
             return (
               <div key={section.id} id={`zhihu-${section.id}`}>
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: sectionIndex * 0.08 }}
-                  className="flex flex-wrap items-center justify-between gap-4 pb-4 mb-8 border-b border-white/10"
-                >
-                  <div className="flex items-baseline gap-3">
-                    <span className="text-xs font-mono text-primary tracking-[0.25em]">
-                      {String(sectionIndex + 1).padStart(2, '0')}
-                    </span>
-                    <h3 className="text-2xl md:text-3xl font-mono uppercase tracking-widest text-white">
-                      {sectionTitle}
-                    </h3>
-                  </div>
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-3.5 mb-7 border-b border-white/[0.08]">
+                  <h2 className="text-2xl sm:text-3xl font-display font-semibold tracking-tight text-ink-primary">
+                    {sectionTitle}
+                  </h2>
 
-                  <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono uppercase tracking-[0.15em] text-slate-400">
+                  <span className="px-2.5 py-1 rounded-md bg-surface-1 border border-white/[0.08] text-xs font-mono tabular-nums text-ink-secondary">
                     {section.posts.length} {countLabel}
                   </span>
-                </motion.div>
+                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {section.posts.map((post, index) => {
                     const postTitle = getLocalized(post.title, lang)
                     const postAuthor = getLocalized(post.author, lang)
@@ -141,57 +102,51 @@ export default function ZhihuPosts({ onBack }) {
                         href={post.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.08 }}
-                        className="group flex flex-col justify-between p-6 sm:p-8 bg-[#121214]/90 border border-white/10 rounded-2xl hover:border-primary/40 transition-all duration-300 backdrop-blur-sm"
+                        transition={{ duration: 0.4, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                        className="group flex flex-col justify-between p-6 sm:p-7 bg-surface-1/90 border border-white/[0.08] rounded-2xl hover:border-white/[0.2] transition-colors shadow-surface"
                       >
                         <div>
-                          <div className="flex items-center justify-between gap-4 mb-4">
-                            <span className="text-xs font-mono text-primary tracking-[0.2em] uppercase">
-                              POST_{String(index + 1).padStart(2, '0')}
-                            </span>
-                            {post.date && (
-                              <span className="text-xs font-mono text-slate-500">
-                                {post.date}
+                          <div className="flex flex-wrap items-center justify-between gap-3 mb-3 text-xs font-mono text-ink-secondary">
+                            {postAuthor && (
+                              <span className="inline-flex items-center gap-1.5">
+                                <User className="w-3.5 h-3.5 text-primary/85 shrink-0" />
+                                <span className="text-ink-muted">{t('zhihu-author-label')}:</span>
+                                <span className="text-ink-primary">{postAuthor}</span>
                               </span>
+                            )}
+                            {post.date && (
+                              <span className="tabular-nums text-ink-muted">{post.date}</span>
                             )}
                           </div>
 
-                          <h4 className="text-xl sm:text-2xl font-bold text-white group-hover:text-primary transition-colors mb-3 leading-snug break-words">
+                          <h3 className="text-xl sm:text-2xl font-display font-semibold text-ink-primary group-hover:text-primary transition-colors mb-4 leading-snug break-words">
                             {postTitle}
-                          </h4>
-
-                          {postAuthor && (
-                            <div className="inline-flex items-center gap-2 text-xs font-mono text-slate-300 mb-4">
-                              <User className="w-3.5 h-3.5 text-primary/80 shrink-0" />
-                              <span className="text-slate-500">{t('zhihu-author-label')}:</span>
-                              <span className="break-words">{postAuthor}</span>
-                            </div>
-                          )}
+                          </h3>
 
                           {postExcerpt && (
-                            <p className="border-l-2 border-primary/30 pl-3.5 text-slate-400 text-sm leading-relaxed mb-6 line-clamp-3 break-words">
+                            <p className="p-3.5 rounded-xl bg-background/65 border border-white/[0.06] text-ink-secondary text-sm leading-relaxed mb-6 line-clamp-3 break-words">
                               {postExcerpt}
                             </p>
                           )}
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/5">
-                          <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/[0.06]">
+                          <div className="flex flex-wrap gap-1.5">
                             {(post.tags || []).map((tag) => (
                               <span
                                 key={tag}
-                                className="px-3 py-1 bg-white/5 border border-white/10 text-[10px] font-mono uppercase tracking-[0.15em] text-slate-300"
+                                className="px-2.5 py-1 rounded-md bg-surface-2 border border-white/[0.08] text-[11px] font-mono text-ink-secondary"
                               >
                                 {tag}
                               </span>
                             ))}
                           </div>
 
-                          <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-primary shrink-0 ml-auto">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-mono text-primary group-hover:text-ink-primary transition-colors shrink-0 ml-auto">
                             <span>{t('zhihu-read')}</span>
-                            <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                           </span>
                         </div>
                       </motion.a>
