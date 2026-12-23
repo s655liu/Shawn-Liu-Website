@@ -19,6 +19,14 @@
   --accent-primary: #5eead4;
   --accent-ink: #061311;
 
+  /* RGB channel versions so Tailwind opacity modifiers (e.g. bg-surface-1/90) work */
+  --bg-canvas-rgb: 9 9 11;
+  --bg-surface-1-rgb: 17 18 22;
+  --bg-surface-2-rgb: 24 26 32;
+  --fg-primary-rgb: 244 244 246;
+  --fg-secondary-rgb: 161 161 170;
+  --fg-muted-rgb: 113 113 122;
+
   color-scheme: dark;
   scrollbar-color: #27272a #09090b;
   scrollbar-width: thin;

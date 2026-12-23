@@ -7,15 +7,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "var(--bg-canvas)",
+        background: "rgb(var(--bg-canvas-rgb) / <alpha-value>)",
         surface: {
-          1: "var(--bg-surface-1)",
-          2: "var(--bg-surface-2)",
+          1: "rgb(var(--bg-surface-1-rgb) / <alpha-value>)",
+          2: "rgb(var(--bg-surface-2-rgb) / <alpha-value>)",
         },
         ink: {
-          primary: "var(--fg-primary)",
-          secondary: "var(--fg-secondary)",
-          muted: "var(--fg-muted)",
+          primary: "rgb(var(--fg-primary-rgb) / <alpha-value>)",
+          secondary: "rgb(var(--fg-secondary-rgb) / <alpha-value>)",
+          muted: "rgb(var(--fg-muted-rgb) / <alpha-value>)",
         },
         primary: "#5eead4",
         "primary-ink": "#061311",
@@ -27,6 +27,11 @@ export default {
         sans: ["var(--font-sans)"],
         inter: ["var(--font-sans)"],
         mono: ["var(--font-mono)"],
+      },
+      opacity: {
+        2: "0.02",
+        12: "0.12",
+        98: "0.98",
       },
       boxShadow: {
         surface: "0 16px 40px -16px rgba(0, 0, 0, 0.65)",
