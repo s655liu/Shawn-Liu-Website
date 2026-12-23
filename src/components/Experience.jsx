@@ -72,7 +72,7 @@ export default function Experience() {
         </h2>
       </motion.div>
 
-      <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+      <div className="divide-y divide-line/[0.08] border-y border-line/[0.08]">
         {experiences.map((exp, index) => (
           <motion.div
             key={`${exp.company}-${index}`}
@@ -96,7 +96,7 @@ export default function Experience() {
 
             {/* Company & Role */}
             <div className="md:col-span-8 flex items-center gap-4 sm:gap-5">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-white/[0.95] border border-white/15 rounded-xl p-2 flex items-center justify-center overflow-hidden shadow-sm">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-white border border-line/[0.12] rounded-xl p-2 flex items-center justify-center overflow-hidden shadow-sm">
                 <img
                   src={`${baseUrl}Images/${exp.logo}`}
                   alt={`${exp.company} logo`}

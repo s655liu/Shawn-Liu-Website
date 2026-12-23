@@ -11,7 +11,7 @@ export default function ProjectArchitecture({ architecture, lang = 'en' }) {
   const summary = getLocalized(architecture.summary, lang)
 
   return (
-    <div className="mt-5 pt-5 border-t border-white/[0.08]">
+    <div className="mt-5 pt-5 border-t border-line/[0.08]">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {architecture.stages.map((stage, idx) => {
           const isGuard = stage.kind === 'guard'
@@ -24,8 +24,8 @@ export default function ProjectArchitecture({ architecture, lang = 'en' }) {
                   isGuard
                     ? 'bg-primary/[0.07] border-primary/35'
                     : isOutcome
-                      ? 'bg-surface-2/80 border-white/[0.14]'
-                      : 'bg-background/70 border-white/[0.08]'
+                      ? 'bg-surface-2/80 border-line/[0.14]'
+                      : 'bg-background/70 border-line/[0.08]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1">

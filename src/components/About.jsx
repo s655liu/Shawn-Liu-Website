@@ -28,7 +28,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-7 p-6 sm:p-9 rounded-2xl bg-surface-1/85 border border-white/[0.08] shadow-surface"
+          className="lg:col-span-7 p-6 sm:p-9 rounded-2xl bg-surface-1/85 border border-line/[0.08] shadow-surface"
         >
           <p className="text-xl sm:text-2xl font-display font-medium text-ink-primary mb-4">
             {t('about-greeting')}
@@ -73,7 +73,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.45, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 rounded-2xl bg-surface-1/85 border border-white/[0.08] p-2.5 shadow-surface"
+          className="lg:col-span-5 rounded-2xl bg-surface-1/85 border border-line/[0.08] p-2.5 shadow-surface"
         >
           <div className="overflow-hidden rounded-xl aspect-[4/5] bg-surface-2">
             <img

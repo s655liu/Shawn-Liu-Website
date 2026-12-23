@@ -56,12 +56,12 @@ export default function Education() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.45, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="group flex flex-col justify-between p-6 sm:p-8 bg-surface-1/85 border border-white/[0.08] rounded-2xl hover:border-white/[0.18] transition-colors shadow-surface"
+            className="group flex flex-col justify-between p-6 sm:p-8 bg-surface-1/85 border border-line/[0.08] rounded-2xl hover:border-line/[0.18] transition-colors shadow-surface"
           >
             <div>
               <div className="flex items-center justify-between gap-4 mb-6">
                 <div
-                  className={`w-14 h-14 rounded-xl border border-white/15 flex items-center justify-center shrink-0 overflow-hidden ${edu.logoTileClass}`}
+                  className={`w-14 h-14 rounded-xl border border-line/[0.14] flex items-center justify-center shrink-0 overflow-hidden ${edu.logoTileClass}`}
                 >
                   <img
                     src={`${baseUrl}Images/${edu.logo}`}
@@ -88,7 +88,7 @@ export default function Education() {
               </p>
             </div>
 
-            <p className="pt-4 border-t border-white/[0.06] text-xs sm:text-sm font-mono text-ink-secondary leading-relaxed">
+            <p className="pt-4 border-t border-line/[0.08] text-xs sm:text-sm font-mono text-ink-secondary leading-relaxed">
               {t(edu.coursesKey)}
             </p>
           </motion.article>

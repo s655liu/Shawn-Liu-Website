@@ -55,7 +55,7 @@ export default function Resume({ onBack }) {
             href={resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-1 border border-white/[0.1] text-ink-primary hover:border-white/25 text-sm font-medium transition-colors"
+            className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-1 border border-line/[0.12] text-ink-primary hover:border-line/25 text-sm font-medium transition-colors"
           >
             <ExternalLink className="w-4 h-4 text-ink-secondary" />
             <span>{lang === 'en' ? 'Open in New Tab' : '新标签页打开'}</span>
@@ -64,7 +64,7 @@ export default function Resume({ onBack }) {
           <button
             type="button"
             onClick={() => setShowResume(!showResume)}
-            className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-1 border border-white/[0.1] text-ink-secondary hover:text-ink-primary hover:border-white/25 text-sm font-medium transition-colors"
+            className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-1 border border-line/[0.12] text-ink-secondary hover:text-ink-primary hover:border-line/25 text-sm font-medium transition-colors"
           >
             <FileText className="w-4 h-4" />
             <span>
@@ -90,9 +90,9 @@ export default function Resume({ onBack }) {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             style={{ overflow: 'hidden' }}
-            className="w-full rounded-2xl border border-white/[0.1] bg-surface-1 shadow-surface"
+            className="w-full rounded-2xl border border-line/[0.12] bg-surface-1 shadow-surface"
           >
-            <div className="bg-surface-2/80 px-5 py-3 border-b border-white/[0.08] flex items-center justify-between font-mono text-xs text-ink-secondary">
+            <div className="bg-surface-2/80 px-5 py-3 border-b border-line/[0.08] flex items-center justify-between font-mono text-xs text-ink-secondary">
               <span className="truncate">{resumeFileName}</span>
               <span className="text-primary shrink-0">{lang === 'en' ? 'EN' : '中文'}</span>
             </div>

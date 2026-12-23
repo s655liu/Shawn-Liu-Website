@@ -192,7 +192,7 @@ function Highlighted({ text, matches }) {
 
 function Kbd({ children }) {
   return (
-    <kbd className="inline-flex h-5 min-w-[20px] items-center justify-center rounded border border-white/[0.12] bg-surface-2 px-1.5 font-mono text-[10px] text-ink-secondary">
+    <kbd className="inline-flex h-5 min-w-[20px] items-center justify-center rounded border border-line/[0.14] bg-surface-2 px-1.5 font-mono text-[10px] text-ink-secondary">
       {children}
     </kbd>
   )
@@ -512,7 +512,7 @@ export default function CommandPalette({ open, onOpenChange, onNavigate }) {
             transition={{ duration: 0.16 }}
             onClick={closePalette}
             aria-hidden="true"
-            className="fixed inset-0 bg-black/65 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
           />
 
           <motion.div
@@ -521,10 +521,10 @@ export default function CommandPalette({ open, onOpenChange, onNavigate }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -6 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-white/[0.12] bg-surface-1/98 backdrop-blur-2xl shadow-elevated"
+            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-line/[0.14] bg-surface-1/98 backdrop-blur-2xl shadow-elevated"
           >
             {/* Input Bar */}
-            <div className="flex h-12 items-center gap-2.5 px-4 border-b border-white/[0.08]">
+            <div className="flex h-12 items-center gap-2.5 px-4 border-b border-line/[0.08]">
               <Search aria-hidden="true" className="w-4 h-4 shrink-0 text-ink-secondary" />
               {stack.map((p) => (
                 <button
@@ -533,7 +533,7 @@ export default function CommandPalette({ open, onOpenChange, onNavigate }) {
                   tabIndex={-1}
                   onPointerDown={(e) => e.preventDefault()}
                   onClick={popPage}
-                  className="inline-flex h-6 shrink-0 items-center rounded-md bg-surface-2 border border-white/[0.1] px-2 font-mono text-xs text-ink-primary hover:border-primary/40 transition-colors"
+                  className="inline-flex h-6 shrink-0 items-center rounded-md bg-surface-2 border border-line/[0.12] px-2 font-mono text-xs text-ink-primary hover:border-primary/40 transition-colors"
                 >
                   {p.label}
                 </button>
@@ -569,7 +569,7 @@ export default function CommandPalette({ open, onOpenChange, onNavigate }) {
               <button
                 type="button"
                 onClick={closePalette}
-                className="text-[11px] font-mono text-ink-secondary hover:text-ink-primary px-1.5 py-0.5 rounded border border-white/[0.1] bg-surface-2"
+                className="text-[11px] font-mono text-ink-secondary hover:text-ink-primary px-1.5 py-0.5 rounded border border-line/[0.12] bg-surface-2"
               >
                 ESC
               </button>
@@ -663,7 +663,7 @@ export default function CommandPalette({ open, onOpenChange, onNavigate }) {
             </div>
 
             {/* Footer Hints */}
-            <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] bg-background/50 px-4 py-2.5 text-[11px] font-mono text-ink-secondary">
+            <div className="flex items-center justify-between gap-3 border-t border-line/[0.08] bg-background/50 px-4 py-2.5 text-[11px] font-mono text-ink-secondary">
               <span className="flex items-center gap-1.5">
                 <Kbd>↑</Kbd>
                 <Kbd>↓</Kbd>

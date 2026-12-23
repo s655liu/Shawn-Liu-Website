@@ -26,11 +26,11 @@ function markTicks(ticks, active) {
     const bar = tick.firstElementChild
     if (bar instanceof HTMLElement) {
       if (state === 'current') {
-        bar.style.backgroundColor = '#5eead4'
+        bar.style.backgroundColor = 'var(--accent-primary)'
       } else if (state === 'passed') {
-        bar.style.backgroundColor = 'rgba(244, 244, 246, 0.65)'
+        bar.style.backgroundColor = 'rgb(var(--fg-primary-rgb) / 0.65)'
       } else {
-        bar.style.backgroundColor = 'rgba(255, 255, 255, 0.22)'
+        bar.style.backgroundColor = 'rgb(var(--border-rgb) / 0.24)'
       }
     }
   })
@@ -317,7 +317,7 @@ export default function ScrollIndex({ onNavigate }) {
         {/* Subtle vertical guide track */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-[1px] bg-white/[0.08]"
+          className="pointer-events-none absolute inset-y-0 right-0 w-[1px] bg-line/[0.12]"
         />
 
         {measured.map((section, index) => (
@@ -341,7 +341,7 @@ export default function ScrollIndex({ onNavigate }) {
           >
             <span
               style={{ transform: 'translateY(-50%) scaleX(1)' }}
-              className="absolute top-1/2 right-0 h-[1.5px] w-3.5 origin-right rounded-full bg-white/25 transition-colors duration-200"
+              className="absolute top-1/2 right-0 h-[1.5px] w-3.5 origin-right rounded-full bg-line/25 transition-colors duration-200"
             />
           </button>
         ))}
@@ -357,7 +357,7 @@ export default function ScrollIndex({ onNavigate }) {
         <span
           ref={labelRef}
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-8 whitespace-nowrap rounded-lg border border-white/[0.12] bg-surface-1/95 backdrop-blur-md px-2.5 py-1 font-mono text-[11px] text-ink-primary opacity-0 shadow-surface transition-opacity duration-150"
+          className="pointer-events-none absolute top-0 right-8 whitespace-nowrap rounded-lg border border-line/[0.12] bg-surface-1/95 backdrop-blur-md px-2.5 py-1 font-mono text-[11px] text-ink-primary opacity-0 shadow-surface transition-opacity duration-150"
         />
       </div>
     </nav>

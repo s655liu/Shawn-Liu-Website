@@ -58,8 +58,8 @@ function PageFallback() {
       <div className="h-4 w-28 rounded bg-surface-2/80 mb-10 animate-pulse" />
       <div className="h-12 w-72 sm:w-96 rounded-lg bg-surface-2/80 mb-12 animate-pulse" />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="h-80 rounded-2xl bg-surface-1/80 border border-white/[0.08]" />
-        <div className="h-80 rounded-2xl bg-surface-1/80 border border-white/[0.08]" />
+        <div className="h-80 rounded-2xl bg-surface-1/80 border border-line/[0.08]" />
+        <div className="h-80 rounded-2xl bg-surface-1/80 border border-line/[0.08]" />
       </div>
     </section>
   )

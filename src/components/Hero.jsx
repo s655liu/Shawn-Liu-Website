@@ -194,7 +194,7 @@ export default function Hero({ onNavigate }) {
                 onNavigate('#contact')
               }
             }}
-            className="min-h-[44px] inline-flex items-center px-2 text-sm sm:text-base font-medium text-ink-secondary hover:text-ink-primary underline decoration-white/20 hover:decoration-primary transition-colors"
+            className="min-h-[44px] inline-flex items-center px-2 text-sm sm:text-base font-medium text-ink-secondary hover:text-ink-primary underline decoration-line/25 hover:decoration-primary transition-colors"
           >
             {t('hero-contact-me')}
           </a>
@@ -206,7 +206,7 @@ export default function Hero({ onNavigate }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5, delay: 0.25 }}
-        className="pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink-secondary"
+        className="pt-6 border-t border-line/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink-secondary"
       >
         <div className="flex items-center gap-2.5 tabular-nums">
           <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />

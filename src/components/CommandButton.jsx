@@ -102,8 +102,8 @@ function Keycap({ label, pressed }) {
       data-pressed={pressed || undefined}
       className={cn(
         'inline-flex h-5 min-w-[20px] items-center justify-center rounded px-1.5 font-mono text-[10px] font-medium leading-none',
-        'border border-white/[0.14] bg-surface-2 text-ink-secondary',
-        'shadow-[0_2px_0_0_#050507] transition-all duration-150',
+        'border border-line/[0.14] bg-surface-2 text-ink-secondary',
+        'shadow-[0_2px_0_0_var(--keycap-shadow)] transition-all duration-150',
         'group-active:translate-y-0.5 group-active:shadow-none',
         pressed && 'translate-y-0.5 shadow-none text-primary border-primary/40'
       )}
@@ -205,8 +205,8 @@ export default function CommandButton({
       }}
       className={cn(
         'group inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-lg py-1 pr-2 pl-3 text-xs font-medium',
-        'border border-white/[0.12] bg-surface-1 text-ink-secondary',
-        'transition-colors duration-150 hover:border-white/25 hover:text-ink-primary',
+        'border border-line/[0.12] bg-surface-1 text-ink-secondary',
+        'transition-colors duration-150 hover:border-line/25 hover:text-ink-primary',
         className
       )}
       {...props}

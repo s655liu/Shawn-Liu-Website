@@ -18,14 +18,23 @@
   --fg-muted: #71717a;
   --accent-primary: #5eead4;
   --accent-ink: #061311;
+  --accent-danger: #f43f5e;
 
-  /* RGB channel versions so Tailwind opacity modifiers (e.g. bg-surface-1/90) work */
+  /* RGB channel versions so Tailwind opacity modifiers (e.g. bg-surface-1/98) work */
   --bg-canvas-rgb: 9 9 11;
   --bg-surface-1-rgb: 17 18 22;
   --bg-surface-2-rgb: 24 26 32;
   --fg-primary-rgb: 244 244 246;
   --fg-secondary-rgb: 161 161 170;
   --fg-muted-rgb: 113 113 122;
+  --border-rgb: 255 255 255;
+  --accent-primary-rgb: 94 234 212;
+  --accent-ink-rgb: 6 19 17;
+  --accent-danger-rgb: 244 63 94;
+
+  --shadow-surface: 0 16px 40px -16px rgba(0, 0, 0, 0.65);
+  --shadow-elevated: 0 20px 48px -12px rgba(0, 0, 0, 0.78);
+  --keycap-shadow: #050507;
 
   color-scheme: dark;
   scrollbar-color: #27272a #09090b;

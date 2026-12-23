@@ -197,9 +197,9 @@ const TerminalContainer = ({ children, onNavigate }) => {
   return (
     <>
       <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-16 pt-12 pb-6">
-        <div className="rounded-2xl border border-white/[0.08] bg-surface-1/85 backdrop-blur-xl shadow-surface overflow-hidden">
+        <div className="rounded-2xl border border-line/[0.08] bg-surface-1/85 backdrop-blur-xl shadow-surface overflow-hidden">
           {/* Terminal Top Bar */}
-          <div className="bg-surface-2/80 border-b border-white/[0.08] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-surface-2/80 border-b border-line/[0.08] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/90" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/90" />
@@ -216,7 +216,7 @@ const TerminalContainer = ({ children, onNavigate }) => {
                   key={item.cmd}
                   type="button"
                   onClick={() => executeCommand(item.cmd)}
-                  className="px-2.5 py-1 rounded-md bg-background/60 border border-white/[0.08] text-[11px] font-mono text-ink-secondary hover:text-primary hover:border-primary/40 transition-colors"
+                  className="px-2.5 py-1 rounded-md bg-background/60 border border-line/[0.08] text-[11px] font-mono text-ink-secondary hover:text-primary hover:border-primary/40 transition-colors"
                 >
                   {item.label}
                 </button>

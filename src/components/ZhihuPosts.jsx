@@ -56,7 +56,7 @@ export default function ZhihuPosts({ onBack }) {
       </div>
 
       {totalPosts === 0 ? (
-        <div className="bg-surface-1/85 border border-white/[0.08] rounded-2xl p-10 md:p-14 shadow-surface flex flex-col items-start gap-4 max-w-2xl">
+        <div className="bg-surface-1/85 border border-line/[0.08] rounded-2xl p-10 md:p-14 shadow-surface flex flex-col items-start gap-4 max-w-2xl">
           <div className="w-12 h-12 rounded-xl bg-primary/12 border border-primary/25 flex items-center justify-center text-primary">
             <BookOpen className="w-5 h-5" />
           </div>
@@ -80,12 +80,12 @@ export default function ZhihuPosts({ onBack }) {
 
             return (
               <div key={section.id} id={`zhihu-${section.id}`}>
-                <div className="flex flex-wrap items-center justify-between gap-4 pb-3.5 mb-7 border-b border-white/[0.08]">
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-3.5 mb-7 border-b border-line/[0.08]">
                   <h2 className="text-2xl sm:text-3xl font-display font-semibold tracking-tight text-ink-primary">
                     {sectionTitle}
                   </h2>
 
-                  <span className="px-2.5 py-1 rounded-md bg-surface-1 border border-white/[0.08] text-xs font-mono tabular-nums text-ink-secondary">
+                  <span className="px-2.5 py-1 rounded-md bg-surface-1 border border-line/[0.08] text-xs font-mono tabular-nums text-ink-secondary">
                     {section.posts.length} {countLabel}
                   </span>
                 </div>
@@ -105,7 +105,7 @@ export default function ZhihuPosts({ onBack }) {
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                        className="group flex flex-col justify-between p-6 sm:p-7 bg-surface-1/90 border border-white/[0.08] rounded-2xl hover:border-white/[0.2] transition-colors shadow-surface"
+                        className="group flex flex-col justify-between p-6 sm:p-7 bg-surface-1/90 border border-line/[0.08] rounded-2xl hover:border-line/[0.2] transition-colors shadow-surface"
                       >
                         <div>
                           <div className="flex flex-wrap items-center justify-between gap-3 mb-3 text-xs font-mono text-ink-secondary">
@@ -126,18 +126,18 @@ export default function ZhihuPosts({ onBack }) {
                           </h3>
 
                           {postExcerpt && (
-                            <p className="p-3.5 rounded-xl bg-background/65 border border-white/[0.06] text-ink-secondary text-sm leading-relaxed mb-6 line-clamp-3 break-words">
+                            <p className="p-3.5 rounded-xl bg-background/65 border border-line/[0.08] text-ink-secondary text-sm leading-relaxed mb-6 line-clamp-3 break-words">
                               {postExcerpt}
                             </p>
                           )}
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/[0.06]">
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-line/[0.08]">
                           <div className="flex flex-wrap gap-1.5">
                             {(post.tags || []).map((tag) => (
                               <span
                                 key={tag}
-                                className="px-2.5 py-1 rounded-md bg-surface-2 border border-white/[0.08] text-[11px] font-mono text-ink-secondary"
+                                className="px-2.5 py-1 rounded-md bg-surface-2 border border-line/[0.08] text-[11px] font-mono text-ink-secondary"
                               >
                                 {tag}
                               </span>

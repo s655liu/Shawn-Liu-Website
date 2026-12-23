@@ -70,7 +70,7 @@ export default function Navbar({
   }, [])
 
   return (
-    <header className="fixed top-0 left-0 w-full z-[60] backdrop-blur-xl bg-background/75 border-b border-white/[0.08]">
+    <header className="fixed top-0 left-0 w-full z-[60] backdrop-blur-xl bg-background/75 border-b border-line/[0.08]">
       <nav
         aria-label="Primary navigation"
         className="max-w-6xl mx-auto px-5 sm:px-8 md:px-16 h-16 flex justify-between items-center"
@@ -80,7 +80,7 @@ export default function Navbar({
           onClick={(e) => handleLinkClick(e, '#hero')}
           className="inline-flex items-center gap-2.5 text-ink-primary hover:text-primary transition-colors duration-200 shrink-0"
         >
-          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface-1 border border-white/[0.12] font-display text-base leading-none">
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface-1 border border-line/[0.12] font-display text-base leading-none">
             SL
           </span>
           <span className="hidden sm:inline font-display text-[17px] leading-none text-ink-primary">
@@ -89,7 +89,7 @@ export default function Navbar({
         </a>
 
         {/* Desktop 5-Item Navigation with Tab Pill Glide */}
-        <div className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-surface-1/70 border border-white/[0.06]">
+        <div className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-surface-1/75 border border-line/[0.08]">
           {navLinks.map((link) => {
             const active = isLinkActive(link.target)
             return (
@@ -107,7 +107,7 @@ export default function Navbar({
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-lg bg-surface-2 border border-white/[0.12] -z-10"
+                    className="absolute inset-0 rounded-lg bg-surface-2 border border-line/[0.12] -z-10"
                   />
                 )}
                 <span>{t(link.key)}</span>
@@ -116,7 +116,7 @@ export default function Navbar({
           })}
         </div>
 
-        <div ref={menuWrapRef} className="relative flex items-center gap-2.5 shrink-0">
+        <div ref={menuWrapRef} className="relative flex items-center gap-2 shrink-0">
           {onOpenCommandPalette && (
             <>
               <CommandButton
@@ -134,7 +134,7 @@ export default function Navbar({
                 type="button"
                 onClick={onOpenCommandPalette}
                 aria-label={lang === 'en' ? 'Open command palette' : '打开命令面板'}
-                className="lg:hidden w-10 h-10 rounded-lg bg-surface-1 border border-white/[0.12] flex items-center justify-center text-ink-secondary hover:text-ink-primary transition-colors"
+                className="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-surface-1 border border-line/[0.12] flex items-center justify-center text-ink-secondary hover:text-ink-primary hover:border-line/25 transition-colors"
               >
                 <Search className="w-4 h-4" />
               </button>
@@ -145,7 +145,7 @@ export default function Navbar({
             type="button"
             onClick={toggleLang}
             aria-label={lang === 'en' ? 'Switch language to Chinese' : 'Switch language to English'}
-            className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-surface-1 border border-white/[0.12] text-xs font-mono text-ink-secondary hover:text-ink-primary hover:border-white/25 transition-colors"
+            className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-surface-1 border border-line/[0.12] text-xs font-mono text-ink-secondary hover:text-ink-primary hover:border-line/25 transition-colors"
           >
             {lang === 'en' ? 'EN / 中文' : '中文 / EN'}
           </button>
@@ -157,7 +157,7 @@ export default function Navbar({
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isOpen}
             aria-haspopup="menu"
-            className="md:hidden relative z-[70] w-10 h-10 rounded-lg bg-surface-1 border border-white/[0.1] flex flex-col gap-1.5 items-center justify-center group"
+            className="md:hidden relative z-[70] w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-surface-1 border border-line/[0.12] flex flex-col gap-1.5 items-center justify-center group"
           >
             <motion.span
               animate={isOpen ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }}
@@ -181,7 +181,7 @@ export default function Navbar({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.96 }}
                 transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="md:hidden fixed right-4 left-4 sm:left-auto sm:right-8 sm:w-72 top-[4.5rem] z-[65] rounded-2xl bg-surface-1/98 backdrop-blur-2xl border border-white/[0.12] shadow-elevated p-3"
+                className="md:hidden fixed right-4 left-4 sm:left-auto sm:right-8 sm:w-72 top-[4.5rem] z-[65] rounded-2xl bg-surface-1/98 backdrop-blur-2xl border border-line/[0.12] shadow-elevated p-3"
               >
                 <div className="flex flex-col gap-1">
                   {navLinks.map((link) => {
@@ -207,7 +207,7 @@ export default function Navbar({
                   })}
                 </div>
 
-                <div className="mt-2.5 pt-2.5 border-t border-white/[0.08] px-1">
+                <div className="mt-2.5 pt-2.5 border-t border-line/[0.08] px-1">
                   <div className="text-[11px] font-mono text-ink-muted mb-2 px-2">
                     {lang === 'en' ? 'On Overview' : '首页章节'}
                   </div>
@@ -222,7 +222,7 @@ export default function Navbar({
                           className={`px-2.5 py-1.5 rounded-lg text-xs font-mono border transition-colors ${
                             secActive
                               ? 'bg-primary/12 border-primary/40 text-primary'
-                              : 'bg-surface-2/70 border-white/[0.08] text-ink-secondary hover:text-ink-primary'
+                              : 'bg-surface-2/70 border-line/[0.08] text-ink-secondary hover:text-ink-primary'
                           }`}
                         >
                           {t(sec.key)}

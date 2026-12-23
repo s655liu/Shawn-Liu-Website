@@ -42,7 +42,7 @@ export default function Contact() {
   }
 
   return (
-    <footer id="contact" className="border-t border-white/[0.08] bg-surface-1/70 backdrop-blur-xl">
+    <footer id="contact" className="border-t border-line/[0.08] bg-surface-1/75 backdrop-blur-xl">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-16 py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Primary Contact Pitch & Direct Channels */}
@@ -69,7 +69,7 @@ export default function Contact() {
 
             {/* Direct Copy Rows */}
             <div className="flex flex-col gap-3 max-w-md">
-              <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-background/70 border border-white/[0.08]">
+              <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-background/70 border border-line/[0.08]">
                 <div className="flex items-center gap-3 min-w-0">
                   <Mail className="w-4 h-4 text-ink-secondary shrink-0" />
                   <div className="min-w-0">
@@ -83,7 +83,7 @@ export default function Contact() {
                   type="button"
                   onClick={() => copyToClipboard('s314liu@gmail.com', 'email')}
                   aria-label="Copy email address"
-                  className="min-w-[40px] min-h-[36px] px-2.5 rounded-lg bg-surface-2 border border-white/[0.08] text-ink-secondary hover:text-primary hover:border-primary/40 transition-colors inline-flex items-center justify-center"
+                  className="min-w-[40px] min-h-[36px] px-2.5 rounded-lg bg-surface-2 border border-line/[0.08] text-ink-secondary hover:text-primary hover:border-primary/40 transition-colors inline-flex items-center justify-center"
                 >
                   <AnimatePresence mode="wait">
                     {copiedType === 'email' ? (
@@ -104,7 +104,7 @@ export default function Contact() {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-background/70 border border-white/[0.08]">
+              <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-background/70 border border-line/[0.08]">
                 <div className="flex items-center gap-3 min-w-0">
                   <Phone className="w-4 h-4 text-ink-secondary shrink-0" />
                   <div className="min-w-0">
@@ -118,7 +118,7 @@ export default function Contact() {
                   type="button"
                   onClick={() => copyToClipboard('+1 778-939-2233', 'phone')}
                   aria-label="Copy phone number"
-                  className="min-w-[40px] min-h-[36px] px-2.5 rounded-lg bg-surface-2 border border-white/[0.08] text-ink-secondary hover:text-primary hover:border-primary/40 transition-colors inline-flex items-center justify-center"
+                  className="min-w-[40px] min-h-[36px] px-2.5 rounded-lg bg-surface-2 border border-line/[0.08] text-ink-secondary hover:text-primary hover:border-primary/40 transition-colors inline-flex items-center justify-center"
                 >
                   <AnimatePresence mode="wait">
                     {copiedType === 'phone' ? (
@@ -153,7 +153,7 @@ export default function Contact() {
                 href="https://github.com/s655liu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between p-4 rounded-xl bg-background/70 border border-white/[0.08] hover:border-white/[0.2] transition-colors min-h-[96px]"
+                className="group flex flex-col justify-between p-4 rounded-xl bg-background/70 border border-line/[0.08] hover:border-line/[0.2] transition-colors min-h-[96px]"
               >
                 <div className="flex items-center justify-between text-ink-secondary group-hover:text-ink-primary transition-colors">
                   <div className="flex items-center gap-2">
@@ -172,7 +172,7 @@ export default function Contact() {
                 href="https://www.linkedin.com/in/shawn-liu-399448170/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between p-4 rounded-xl bg-background/70 border border-white/[0.08] hover:border-white/[0.2] transition-colors min-h-[96px]"
+                className="group flex flex-col justify-between p-4 rounded-xl bg-background/70 border border-line/[0.08] hover:border-line/[0.2] transition-colors min-h-[96px]"
               >
                 <div className="flex items-center justify-between text-ink-secondary group-hover:text-ink-primary transition-colors">
                   <div className="flex items-center gap-2">
@@ -187,7 +187,7 @@ export default function Contact() {
               </a>
 
               {/* WeChat */}
-              <div className="flex flex-col justify-between p-4 rounded-xl bg-background/70 border border-white/[0.08] min-h-[96px]">
+              <div className="flex flex-col justify-between p-4 rounded-xl bg-background/70 border border-line/[0.08] min-h-[96px]">
                 <div className="flex items-center justify-between text-ink-secondary">
                   <div className="flex items-center gap-2">
                     <WeChatIcon size={17} />
@@ -197,7 +197,7 @@ export default function Contact() {
                     type="button"
                     onClick={() => copyToClipboard('shawnliu314', 'wechat')}
                     aria-label="Copy WeChat ID"
-                    className="min-w-[36px] min-h-[32px] px-2 rounded-md bg-surface-2 border border-white/[0.08] text-ink-secondary hover:text-primary hover:border-primary/40 transition-colors inline-flex items-center justify-center"
+                    className="min-w-[36px] min-h-[32px] px-2 rounded-md bg-surface-2 border border-line/[0.08] text-ink-secondary hover:text-primary hover:border-primary/40 transition-colors inline-flex items-center justify-center"
                   >
                     {copiedType === 'wechat' ? (
                       <Check className="w-3.5 h-3.5 text-primary" />
@@ -212,7 +212,7 @@ export default function Contact() {
               </div>
 
               {/* Instagram */}
-              <div className="flex flex-col justify-between p-4 rounded-xl bg-background/70 border border-white/[0.08] hover:border-white/[0.2] transition-colors min-h-[96px]">
+              <div className="flex flex-col justify-between p-4 rounded-xl bg-background/70 border border-line/[0.08] hover:border-line/[0.2] transition-colors min-h-[96px]">
                 <div className="flex items-center justify-between text-ink-secondary">
                   <div className="flex items-center gap-2">
                     <InstagramIcon size={17} />
@@ -223,7 +223,7 @@ export default function Contact() {
                       type="button"
                       onClick={() => copyToClipboard('sshawn.liu', 'instagram')}
                       aria-label="Copy Instagram handle"
-                      className="min-w-[32px] min-h-[32px] px-2 rounded-md bg-surface-2 border border-white/[0.08] text-ink-secondary hover:text-primary hover:border-primary/40 transition-colors inline-flex items-center justify-center"
+                      className="min-w-[32px] min-h-[32px] px-2 rounded-md bg-surface-2 border border-line/[0.08] text-ink-secondary hover:text-primary hover:border-primary/40 transition-colors inline-flex items-center justify-center"
                     >
                       {copiedType === 'instagram' ? (
                         <Check className="w-3.5 h-3.5 text-primary" />
@@ -236,7 +236,7 @@ export default function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Visit Instagram profile"
-                      className="min-w-[32px] min-h-[32px] px-2 rounded-md bg-surface-2 border border-white/[0.08] text-ink-secondary hover:text-primary hover:border-primary/40 transition-colors inline-flex items-center justify-center"
+                      className="min-w-[32px] min-h-[32px] px-2 rounded-md bg-surface-2 border border-line/[0.08] text-ink-secondary hover:text-primary hover:border-primary/40 transition-colors inline-flex items-center justify-center"
                     >
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
@@ -255,7 +255,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="mt-16 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-mono text-ink-muted">
+        <div className="mt-16 pt-6 border-t border-line/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-mono text-ink-muted">
           <span>&copy; {new Date().getFullYear()} Shawn Liu</span>
           <span className="tabular-nums">Vancouver, BC · 49.2827° N, 123.1207° W</span>
         </div>

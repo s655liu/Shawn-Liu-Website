@@ -6,7 +6,7 @@
 
 ## 2. Color & Surface Tokens
 - **Canvas (`--bg-canvas`):** `#09090b` (Deep zinc obsidian)
-- **Elevated Surface 1 (`--bg-surface-1`):** `#111216` (Cards, terminal body, navigation drawer)
+- **Elevated Surface 1 (`--bg-surface-1`):** `#111216` (Cards, terminal body, navigation popover)
 - **Elevated Surface 2 (`--bg-surface-2`):** `#181a20` (Interactive hover state, terminal header bar, tag chips)
 - **Hairline Borders (`--border-subtle` / `--border-strong`):** `rgba(255, 255, 255, 0.08)` / `rgba(255, 255, 255, 0.16)`
 - **Primary Ink (`--fg-primary`):** `#f4f4f6` (Warm off-white; avoids harsh pure-white halation)

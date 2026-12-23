@@ -60,7 +60,7 @@ export default function Projects({ onBack }) {
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="inline-flex items-center gap-1 p-1 rounded-xl bg-surface-1 border border-white/[0.08] self-start"
+          className="inline-flex items-center gap-1 p-1 rounded-xl bg-surface-1 border border-line/[0.08] self-start"
         >
           {FILTERS.map((filter) => {
             const active = activeFilter === filter.id
@@ -79,7 +79,7 @@ export default function Projects({ onBack }) {
                   <motion.span
                     layoutId="project-filter-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-lg bg-surface-2 border border-white/[0.12] -z-10"
+                    className="absolute inset-0 rounded-lg bg-surface-2 border border-line/[0.12] -z-10"
                   />
                 )}
                 <span>{filter.label[lang] || filter.label.en}</span>
@@ -104,9 +104,9 @@ export default function Projects({ onBack }) {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="group flex flex-col bg-surface-1/90 border border-white/[0.08] rounded-2xl overflow-hidden hover:border-white/[0.2] transition-colors shadow-surface"
+              className="group flex flex-col bg-surface-1/90 border border-line/[0.08] rounded-2xl overflow-hidden hover:border-line/[0.2] transition-colors shadow-surface"
             >
-              <div className="w-full aspect-video overflow-hidden border-b border-white/[0.08] bg-background flex items-center justify-center">
+              <div className="w-full aspect-video overflow-hidden border-b border-line/[0.08] bg-background flex items-center justify-center">
                 <img
                   src={`${baseUrl}${project.image}`}
                   alt={project.title}
@@ -133,7 +133,7 @@ export default function Projects({ onBack }) {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-1 rounded-md bg-surface-2/90 border border-white/[0.08] text-[11px] font-mono text-ink-secondary"
+                        className="px-2.5 py-1 rounded-md bg-surface-2/90 border border-line/[0.08] text-[11px] font-mono text-ink-secondary"
                       >
                         {tag}
                       </span>
@@ -141,7 +141,7 @@ export default function Projects({ onBack }) {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-4 border-t border-line/[0.08] flex flex-wrap items-center justify-between gap-3">
                   {project.architecture && (
                     <button
                       type="button"
@@ -150,7 +150,7 @@ export default function Projects({ onBack }) {
                       className={`min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-mono transition-colors ${
                         isArchOpen
                           ? 'bg-primary/12 border-primary/40 text-primary'
-                          : 'bg-surface-2/70 border-white/[0.08] text-ink-secondary hover:text-ink-primary hover:border-white/20'
+                          : 'bg-surface-2/70 border-line/[0.08] text-ink-secondary hover:text-ink-primary hover:border-line/20'
                       }`}
                     >
                       <Network className="w-3.5 h-3.5" />
