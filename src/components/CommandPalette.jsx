@@ -262,7 +262,7 @@ export default function CommandPalette({ open, onOpenChange, onNavigate }) {
         label: t('proj-title'),
         icon: <Code2 className="w-4 h-4" />,
         group: navGroup,
-        keywords: ['work', 'portfolio', 'xiangqi', 'math lock', 'chess', 'cc3k', '项目'],
+        keywords: ['work', 'portfolio', 'xiangqi', 'lemma', 'math lock', 'chess', 'cc3k', '项目'],
         action: () => onNavigate('projects'),
       },
       {
