@@ -158,15 +158,33 @@ export default function Projects({ onBack }) {
                     </button>
                   )}
 
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-mono text-primary hover:text-ink-primary transition-colors shrink-0 ml-auto"
-                  >
-                    <span>{lang === 'en' ? 'Source' : '源码'}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </a>
+                  <div className="flex items-center gap-3.5 ml-auto shrink-0">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`min-h-[36px] inline-flex items-center gap-1.5 text-xs font-mono transition-colors ${
+                        project.liveUrl
+                          ? 'text-ink-secondary hover:text-ink-primary'
+                          : 'text-primary hover:text-ink-primary'
+                      }`}
+                    >
+                      <span>{lang === 'en' ? 'Source' : '源码'}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/12 border border-primary/35 text-xs font-mono text-primary hover:bg-primary/20 hover:border-primary/55 transition-colors"
+                      >
+                        <span>{lang === 'en' ? 'Live Demo' : '在线试玩'}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
 
                 <AnimatePresence initial={false}>

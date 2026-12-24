@@ -59,6 +59,7 @@ export const projects = [
     height: 810,
     fit: 'cover',
     tags: ['Flask', 'Socket.IO', 'PostgreSQL', 'Negamax AI'],
+    liveUrl: 'https://chinese-chess-3hhm.onrender.com',
     link: 'https://github.com/s655liu/Chinese-Chess',
     architecture: {
       summary: {

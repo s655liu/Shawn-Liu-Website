@@ -19,6 +19,7 @@ import {
   Download,
   FileText,
   FolderGit2,
+  Globe,
   GraduationCap,
   Home,
   Languages,
@@ -265,6 +266,20 @@ export default function CommandPalette({ open, onOpenChange, onNavigate }) {
         keywords: ['work', 'portfolio', 'xiangqi', 'lemma', 'math lock', 'chess', 'cc3k', '项目'],
         action: () => onNavigate('projects'),
       },
+      ...projects
+        .filter((proj) => proj.liveUrl)
+        .map((proj) => ({
+          id: `live-${proj.id}`,
+          label:
+            lang === 'en'
+              ? `Open Live Demo: ${proj.title}`
+              : `在线试玩：${proj.title}`,
+          icon: <Globe className="w-4 h-4" />,
+          group: navGroup,
+          keywords: ['live', 'demo', 'play', 'xiangqi', 'chess', '在线', '试玩', ...proj.tags],
+          href: proj.liveUrl,
+          action: () => window.open(proj.liveUrl, '_blank', 'noopener,noreferrer'),
+        })),
       {
         id: 'browse-repos',
         label: lang === 'en' ? 'Open Project Source…' : '查看项目源码…',
