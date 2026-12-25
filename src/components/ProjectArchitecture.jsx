@@ -5,74 +5,98 @@ const getLocalized = (value, lang) => {
   return typeof value === 'object' ? value[lang] || value.en || value.cn || '' : value
 }
 
-export default function ProjectArchitecture({ architecture, lang = 'en' }) {
+export default function ProjectArchitecture({
+  architecture,
+  lang = 'en',
+  layout = 'vertical',
+}) {
   if (!architecture?.stages?.length) return null
 
   const summary = getLocalized(architecture.summary, lang)
+  const total = architecture.stages.length
+  const isHorizontal = layout === 'horizontal'
 
   return (
-    <div className="mt-5 pt-5 border-t border-line/[0.08]">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+    <div className="pt-5 border-t border-line/[0.08]">
+      <ol
+        className={
+          isHorizontal
+            ? 'grid grid-cols-1 xl:grid-cols-4 gap-3 xl:gap-4 list-none'
+            : 'grid grid-cols-1 gap-3 list-none'
+        }
+      >
         {architecture.stages.map((stage, idx) => {
           const isGuard = stage.kind === 'guard'
           const isOutcome = stage.kind === 'outcome'
+          const hasNext = idx < total - 1
 
           return (
-            <div key={idx} className="relative flex flex-col">
+            <li key={idx} className="relative flex flex-col">
               <div
-                className={`flex-1 rounded-xl p-3 border transition-colors ${
+                className={`flex-1 rounded-xl p-4 border transition-colors ${
                   isGuard
-                    ? 'bg-primary/[0.07] border-primary/35'
+                    ? 'bg-primary/[0.08] border-primary/40'
                     : isOutcome
-                      ? 'bg-surface-2/80 border-line/[0.14]'
-                      : 'bg-background/70 border-line/[0.08]'
+                      ? 'bg-surface-2/85 border-line/[0.14]'
+                      : 'bg-background/80 border-line/[0.10]'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 mb-1">
+                <div className="flex items-center justify-between gap-2 mb-2">
                   <span
-                    className={`inline-flex items-center gap-1 font-mono text-[10px] ${
-                      isGuard ? 'text-primary' : 'text-ink-muted'
+                    className={`inline-flex items-center gap-2 font-mono text-xs ${
+                      isGuard ? 'text-primary' : 'text-ink-secondary'
                     }`}
                   >
-                    {isGuard && <ShieldCheck className="w-3 h-3 shrink-0" />}
+                    {isGuard && (
+                      <ShieldCheck aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+                    )}
                     <span>{getLocalized(stage.role, lang)}</span>
                   </span>
-                  <span className="font-mono text-[10px] tabular-nums text-ink-muted">
-                    {idx + 1}/4
+                  <span
+                    className={`font-mono text-xs tabular-nums ${
+                      isGuard ? 'text-primary' : 'text-ink-secondary'
+                    }`}
+                  >
+                    {idx + 1}/{total}
                   </span>
                 </div>
 
-                <div className="text-xs sm:text-[13px] font-medium text-ink-primary leading-snug">
+                <div className="text-sm font-medium text-ink-primary leading-snug">
                   {getLocalized(stage.label, lang)}
                 </div>
-                <div className="text-[11px] font-mono text-ink-secondary mt-0.5 leading-snug">
+                <div className="text-xs font-mono text-ink-secondary mt-1 leading-relaxed">
                   {getLocalized(stage.sublabel, lang)}
                 </div>
               </div>
 
-              {idx < architecture.stages.length - 1 && (
+              {hasNext && (
                 <div
                   aria-hidden="true"
-                  className="flex sm:hidden justify-center py-1 text-ink-muted"
+                  className={
+                    isHorizontal
+                      ? 'flex xl:hidden justify-center pt-2 text-ink-secondary'
+                      : 'flex justify-center pt-2 text-ink-secondary'
+                  }
                 >
-                  <ArrowDown className="w-3 h-3" />
+                  <ArrowDown className="w-3.5 h-3.5" />
                 </div>
               )}
-              {idx % 2 === 0 && (
+
+              {isHorizontal && hasNext && (
                 <div
                   aria-hidden="true"
-                  className="hidden sm:flex absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 w-2.5 items-center justify-center text-ink-muted"
+                  className="hidden xl:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-4 items-center justify-center text-ink-secondary"
                 >
-                  <ArrowRight className="w-3 h-3" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               )}
-            </div>
+            </li>
           )
         })}
-      </div>
+      </ol>
 
       {summary && (
-        <p className="mt-3 text-xs text-ink-secondary leading-relaxed">
+        <p className="mt-4 text-xs sm:text-sm text-ink-secondary leading-relaxed max-w-[72ch]">
           {summary}
         </p>
       )}

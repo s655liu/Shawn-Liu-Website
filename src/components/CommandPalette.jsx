@@ -263,23 +263,26 @@ export default function CommandPalette({ open, onOpenChange, onNavigate }) {
         label: t('proj-title'),
         icon: <Code2 className="w-4 h-4" />,
         group: navGroup,
-        keywords: ['work', 'portfolio', 'xiangqi', 'lemma', 'math lock', 'chess', 'cc3k', '项目'],
+        keywords: ['work', 'portfolio', 'xiangqi', 'tldr', 'news', 'digest', 'lemma', 'math lock', 'chess', 'cc3k', '简报', '项目'],
         action: () => onNavigate('projects'),
       },
       ...projects
         .filter((proj) => proj.liveUrl)
-        .map((proj) => ({
-          id: `live-${proj.id}`,
-          label:
-            lang === 'en'
-              ? `Open Live Demo: ${proj.title}`
-              : `在线试玩：${proj.title}`,
-          icon: <Globe className="w-4 h-4" />,
-          group: navGroup,
-          keywords: ['live', 'demo', 'play', 'xiangqi', 'chess', '在线', '试玩', ...proj.tags],
-          href: proj.liveUrl,
-          action: () => window.open(proj.liveUrl, '_blank', 'noopener,noreferrer'),
-        })),
+        .map((proj) => {
+          const title = lang === 'cn' && proj.titleCn ? proj.titleCn : proj.title
+          const liveAction =
+            (typeof proj.liveLabel === 'object' ? proj.liveLabel[lang] || proj.liveLabel.en : proj.liveLabel) ||
+            (lang === 'en' ? 'Open Live Demo' : '在线演示')
+          return {
+            id: `live-${proj.id}`,
+            label: lang === 'en' ? `${liveAction}: ${title}` : `${liveAction}：${title}`,
+            icon: <Globe className="w-4 h-4" />,
+            group: navGroup,
+            keywords: ['live', 'demo', 'play', 'xiangqi', 'chess', '在线', '试玩', ...proj.tags],
+            href: proj.liveUrl,
+            action: () => window.open(proj.liveUrl, '_blank', 'noopener,noreferrer'),
+          }
+        }),
       {
         id: 'browse-repos',
         label: lang === 'en' ? 'Open Project Source…' : '查看项目源码…',
@@ -289,10 +292,10 @@ export default function CommandPalette({ open, onOpenChange, onNavigate }) {
         placeholder: lang === 'en' ? 'Choose a project repository…' : '选择项目仓库…',
         children: projects.map((proj) => ({
           id: `repo-${proj.id}`,
-          label: proj.title,
+          label: lang === 'cn' && proj.titleCn ? proj.titleCn : proj.title,
           icon: <FolderGit2 className="w-4 h-4" />,
           group: lang === 'en' ? 'GitHub Repositories' : 'GitHub 仓库',
-          keywords: proj.tags,
+          keywords: [...proj.tags, proj.title, ...(proj.titleCn ? [proj.titleCn] : [])],
           href: proj.link,
           action: () => window.open(proj.link, '_blank', 'noopener,noreferrer'),
         })),

@@ -77,7 +77,7 @@ export default function About() {
         >
           <div className="overflow-hidden rounded-xl aspect-[4/5] bg-surface-2">
             <img
-              src={`${baseUrl}Images/Me in Xi'an.jpg`}
+              src={`${baseUrl}Images/me-in-xian.jpg`}
               alt={lang === 'en' ? "Shawn Liu visiting Xi'an" : '刘上达在西安'}
               loading="lazy"
               decoding="async"

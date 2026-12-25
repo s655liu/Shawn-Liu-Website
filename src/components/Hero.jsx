@@ -120,7 +120,7 @@ export default function Hero({ onNavigate }) {
         className="fixed top-0 right-0 w-full lg:w-3/5 h-screen pointer-events-none -z-10 overflow-hidden opacity-25 lg:opacity-35"
       >
         <img
-          src={`${baseUrl}Images/Shanghai_1.jpg`}
+          src={`${baseUrl}Images/shanghai-1.jpg`}
           alt=""
           width="1920"
           height="1440"

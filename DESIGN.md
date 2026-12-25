@@ -35,10 +35,10 @@ Unified **Editorial Technologist** pairing across both English (`lang="en"`) and
 ## 5. Tactile Motion, Interactive Instruments & Accessibility
 - **Global Guard:** `<MotionConfig reducedMotion="user">` at root; WebGL backdrop renders a single calm static frame when `prefers-reduced-motion: reduce` is enabled.
 - **Signature Micro-Interactions & Developer Instruments:**
-  1. **Tab Pill Glide (`layoutId`):** Active indicator glides between navigation items and `#/projects` category filters.
+  1. **Tab Pill Glide (`layoutId`):** Active indicator glides between navigation items in the top navbar.
   2. **Origin-Aware Menus:** Dropdowns scale from `transform-origin: top right`.
   3. **Magnetic Primary CTA:** Desktop pointer attraction (`≤7px` container, `≤11px` inner label) on the Hero primary CTA.
   4. **Physical Keycap `CommandButton` + `⌘K` / `Ctrl+K` `CommandPalette` (`kokonutui`):** Sinking 2px keycaps in the navbar open a fuzzy-searchable command palette with nested GitHub repository drill-down and quick actions.
   5. **Scrubbable `ScrollIndex` Rail (`kokonutui`):** Right-margin section scrub rail on Home with Gaussian pointer magnification and drag-to-scrub.
-  6. **Inline System Architecture Flow Cards (`archify`):** Expandable 4-stage role + guard + outcome diagrams on `#/projects` cards.
+  6. **Inline System Architecture Flow Cards (`archify`):** Expandable 4-stage role + guard + outcome pipelines (continuous 4-column horizontal rails on spotlight **Web** / **iOS Apps** cards, vertical stacks on **Systems & C++** cards and mobile) on `#/projects`.
   7. **Terminal Telemetry Shimmer (`colorion-text-effects`):** Pure-CSS monochrome/jade sweep on the terminal prompt header, disabled under `prefers-reduced-motion: reduce`.

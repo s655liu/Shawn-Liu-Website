@@ -134,6 +134,16 @@ h3,
   }
 }
 
+/* Hide scrollbar on horizontal mobile jump bars while keeping touch/trackpad scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Custom WebKit Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

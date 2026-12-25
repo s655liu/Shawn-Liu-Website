@@ -15,7 +15,7 @@ const experiences = [
     roleKey: 'role-intern',
     date: 'Sep 2024 — Dec 2024',
     location: 'Internship',
-    logo: 'bosda-icon.png',
+    logo: 'bosda-logo.png',
     scale: 'scale-100',
   },
   {

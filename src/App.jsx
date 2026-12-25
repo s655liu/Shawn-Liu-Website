@@ -114,6 +114,19 @@ export default function App() {
     }
   }, [])
 
+  const scrollToElement = useCallback((el, offset = -96) => {
+    if (!el) return
+    const lenis = lenisRef.current
+    if (lenis) {
+      lenis.resize()
+      lenis.scrollTo(el, { offset, force: true })
+    } else {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const top = Math.max(el.getBoundingClientRect().top + window.scrollY + offset, 0)
+      window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' })
+    }
+  }, [])
+
   const scrollToHomeTarget = useCallback((href) => {
     const lenis = lenisRef.current
     if (lenis) {
@@ -294,7 +307,7 @@ export default function App() {
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
         <LanguageProvider>
-          <div className="bg-background text-ink-primary min-h-screen relative overflow-x-hidden font-sans">
+          <div className="bg-background text-ink-primary min-h-screen relative overflow-x-clip font-sans">
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-primary focus:text-primary-ink focus:font-medium focus:text-sm"
@@ -320,7 +333,11 @@ export default function App() {
             <main id="main-content" className="relative z-10">
               {currentPage === 'projects' ? (
                 <Suspense fallback={<PageFallback />}>
-                  <Projects onBack={() => navigateTo('#hero')} />
+                  <Projects
+                    onBack={() => navigateTo('#hero')}
+                    onNavigate={navigateTo}
+                    onScrollTo={scrollToElement}
+                  />
                 </Suspense>
               ) : currentPage === 'resume' ? (
                 <Suspense fallback={<PageFallback />}>
